@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0B1120">
+<title>Quant·Drill — 400 QCM Python</title>
+<style>
+:root{--ink:#0B1120;--panel:#121A2B;--panel2:#0E1524;--line:#223049;
+  --amber:#F0A93B;--green:#34D399;--red:#F4626A;--text:#E7ECF5;--mut:#8C97AD;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:var(--ink);color:var(--text);
+  font-family:-apple-system,'Segoe UI',Roboto,sans-serif;
+  display:flex;flex-direction:column;align-items:center;padding:0 16px 48px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{width:100%;max-width:680px}
+.top{display:flex;justify-content:space-between;align-items:baseline;
+  padding:18px 0 12px;border-bottom:2px solid var(--amber);margin-bottom:20px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:18px}
+.brand span{color:var(--amber)}
+.pnl{font-family:ui-monospace,monospace;font-size:15px;font-weight:600}
+.pnl b{font-size:18px}
+.pos{color:var(--green)}.neg{color:var(--red)}.amb{color:var(--amber)}.mut{color:var(--mut)}
+.h1{font-size:28px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+.lbl{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--mut);font-size:14px;cursor:pointer;font-weight:600}
+.chip.on{border-color:var(--amber);color:var(--text);background:rgba(240,169,59,.10)}
+.modes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+.mode{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  cursor:pointer;text-align:left;color:var(--text);width:100%;font-size:inherit}
+.mode h3{font-size:16px;font-weight:700}
+.mode p{font-size:13px;color:var(--mut);margin-top:2px}
+.mode .go{font-family:ui-monospace,monospace;color:var(--amber);font-weight:600;white-space:nowrap}
+.mode:disabled{opacity:.4;cursor:default}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--amber)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;
+  font-family:ui-monospace,monospace;font-size:12px;color:var(--mut);gap:8px;flex-wrap:wrap}
+.tag{padding:2px 8px;border-radius:4px;font-weight:600;font-size:11px;letter-spacing:.08em}
+.tag.piege{background:rgba(244,98,106,.14);color:var(--red)}
+.tag.moyen{background:rgba(240,169,59,.14);color:var(--amber)}
+.tag.facile{background:rgba(52,211,153,.14);color:var(--green)}
+.qtxt{font-size:17px;font-weight:600;line-height:1.45;margin-bottom:12px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.55;
+  background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--amber);
+  border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre;margin-bottom:14px;color:#CFE3FF}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
+  color:var(--text);font-size:14.5px;cursor:pointer;line-height:1.4}
+.opt .key{font-family:ui-monospace,monospace;color:var(--mut);font-weight:600}
+.opt.ok{border-color:var(--green);background:rgba(52,211,153,.08)}
+.opt.ok .key{color:var(--green)}
+.opt.ko{border-color:var(--red);background:rgba(244,98,106,.08)}
+.opt.ko .key{color:var(--red)}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;padding:14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel2);font-size:14px;line-height:1.55}
+.expl b.v{color:var(--green)}.expl b.x{color:var(--red)}
+.expl .body{margin-top:6px;color:#C6CFDE}
+.row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font-size:15px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--amber);border-color:var(--amber);color:#1a1206}
+.btn:disabled{opacity:.4;cursor:default}
+.big{font-family:ui-monospace,monospace;font-size:44px;font-weight:600;margin:6px 0 2px}
+.stat{margin-bottom:14px}
+.stat .head{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+.stat .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.stat .fill{height:100%;background:var(--green)}
+.timer{font-family:ui-monospace,monospace;font-weight:600}
+.timer.low{color:var(--red)}
+.mark{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mut);
+  font-family:ui-monospace,monospace;font-size:11px;padding:4px 9px;cursor:pointer}
+.mark.on{color:var(--amber);border-color:var(--amber);background:rgba(240,169,59,.08)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+const BANK=[];
+// ============ NUMPY (30) ============
+BANK.push(
+{t:"numpy",d:"piege",q:"Que vaut a après ce code ?",c:`a = np.arange(5)
+b = a[1:4]
+b[0] = 99`,o:["[0, 1, 2, 3, 4]","[0, 99, 2, 3, 4]","[99, 1, 2, 3, 4]","Erreur"],a:1,
+e:"Le slicing NumPy retourne une view, pas une copie (contrairement aux listes Python). Modifier b modifie a. Pour une copie : a[1:4].copy()."},
+
+{t:"numpy",d:"moyen",q:"Shape du résultat de np.ones((3,1)) + np.ones((1,4)) ?",o:["Erreur (shapes incompatibles)","(3, 4)","(3, 1)","(4, 3)"],a:1,
+e:"Broadcasting : chaque dimension de taille 1 est étirée pour matcher l'autre. (3,1) et (1,4) → (3,4)."},
+
+{t:"numpy",d:"piege",q:"Que vaut a après ce code ?",c:`a = np.arange(5)
+b = a[[1, 2]]
+b[0] = 99`,o:["[0, 99, 2, 3, 4]","[0, 1, 2, 3, 4]","[99, 1, 2, 3, 4]","Erreur"],a:1,
+e:"Contrairement au slicing, le fancy indexing (liste/array d'indices) retourne toujours une COPIE. a reste inchangé. C'est la distinction view/copy la plus testée en entretien."},
+
+{t:"numpy",d:"piege",q:"a = np.array([1, 5, 2, 8]). Que fait a[a > 3] += 10 ?",o:["Erreur : on ne peut pas assigner sur un masque","Rien : a[a>3] est une copie, a est inchangé","a devient [1, 15, 2, 18]","a devient [11, 15, 12, 18]"],a:2,
+e:"Piège inverse du précédent : en ASSIGNATION (côté gauche), a[mask] += v appelle __setitem__ et modifie a en place. La copie ne s'applique qu'en lecture."},
+
+{t:"numpy",d:"piege",q:"Que vaut np.array([127], dtype=np.int8) + np.int8(1) ?",o:["[128]","[-128]","Erreur OverflowError","[127]"],a:1,
+e:"Les entiers NumPy ont une taille fixe : 127 + 1 en int8 déborde et wrap vers -128 (complément à deux). Contrairement aux int Python qui sont à précision arbitraire."},
+
+{t:"numpy",d:"facile",q:"Différence entre np.arange(0, 1, 0.25) et np.linspace(0, 1, 5) ?",o:["Aucune, résultats identiques","arange exclut la borne sup (4 valeurs), linspace l'inclut (5 valeurs)","linspace exclut la borne sup","arange ne supporte pas les floats"],a:1,
+e:"arange(0,1,0.25) → [0, .25, .5, .75] (1 exclu). linspace(0,1,5) → [0, .25, .5, .75, 1] (bornes incluses). Pour des grilles en float, préférer linspace (arange + float = erreurs d'arrondi sur le nombre de points)."},
+
+{t:"numpy",d:"piege",q:"a et b sont deux arrays booléens. Que fait `a and b` ?",o:["ET élément par élément","ValueError : truth value ambiguous","Retourne b si a est non vide","ET logique sur le premier élément"],a:1,
+e:"`and` appelle bool(a), ambigu pour un array de taille > 1 → ValueError. Pour l'élément par élément : a & b ou np.logical_and(a, b)."},
+
+{t:"numpy",d:"piege",q:"Pourquoi a > 0 & a < 5 échoue alors que (a > 0) & (a < 5) marche ?",o:["& ne marche pas sur les comparaisons","& a une priorité PLUS HAUTE que > et <","C'est un bug NumPy connu","Les deux échouent"],a:1,
+e:"& est évalué avant les comparaisons : l'expression devient a > (0 & a) < 5, une comparaison chaînée sur arrays → ValueError. Toujours parenthéser les masques."},
+
+{t:"numpy",d:"moyen",q:"Que contient np.empty(3) ?",o:["[0., 0., 0.]","[nan, nan, nan]","Des valeurs arbitraires (mémoire non initialisée)","Un array vide de taille 0"],a:2,
+e:"np.empty alloue sans initialiser : le contenu est ce qui traînait en mémoire. Plus rapide que zeros, mais dangereux si on lit avant d'écrire. Pour des zéros : np.zeros."},
+
+{t:"numpy",d:"facile",q:"a a 12 éléments. Que fait a.reshape(3, -1) ?",o:["Erreur : -1 invalide","Reshape en (3, 4) : -1 est inféré","Reshape en (3, 11)","Aplatit le tableau"],a:1,
+e:"-1 demande à NumPy d'inférer la dimension manquante : 12/3 = 4 → (3,4). Une seule dimension peut être -1."},
+
+{t:"numpy",d:"piege",q:"Différence entre a.ravel() et a.flatten() ?",o:["Aucune","ravel retourne une view si possible, flatten copie toujours","flatten retourne une view, ravel copie","ravel ne marche qu'en 2D"],a:1,
+e:"flatten() copie systématiquement. ravel() évite la copie quand la mémoire est contiguë → plus rapide, mais modifier le résultat peut modifier l'original."},
+
+{t:"numpy",d:"moyen",q:"a.T sur une matrice (3, 4) :",o:["Copie les données en (4, 3)","Retourne une view (4, 3) sans copier (échange des strides)","Erreur si non carrée","Transpose en place"],a:1,
+e:"La transposée NumPy échange juste les strides : O(1), pas de copie. Conséquence : a.T modifié modifie a, et a.T n'est pas contiguë en mémoire (peut ralentir certaines ops)."},
+
+{t:"numpy",d:"moyen",q:"v et w sont deux vecteurs 1D de taille n. Que retourne v @ w ?",o:["Un vecteur de taille n","Un scalaire (produit scalaire)","Une matrice (n, n)","Erreur : @ exige du 2D"],a:1,
+e:"Sur deux 1D, @ calcule le produit scalaire et retourne un scalaire. Pour le produit extérieur : np.outer(v, w) ou v[:, None] @ w[None, :]."},
+
+{t:"numpy",d:"facile",q:"A et B sont (3, 3). Que calcule A * B ?",o:["Le produit matriciel","Le produit élément par élément (Hadamard)","Le produit extérieur","Erreur"],a:1,
+e:"* est toujours élément par élément en NumPy. Le produit matriciel c'est A @ B (ou np.matmul). Confusion classique en venant de MATLAB."},
+
+{t:"numpy",d:"moyen",q:"np.dot(A, B) avec A de shape (3, 2) et B de shape (3, 2) ?",o:["(3, 3)","(2, 2)","Erreur : dimensions internes incompatibles","(3, 2)"],a:2,
+e:"Produit matriciel : (m, k) @ (k, n). Ici k=2 ≠ 3 → ValueError. Il faudrait A.T @ B → (2,2) ou A @ B.T → (3,3)."},
+
+{t:"numpy",d:"facile",q:"np.array([1.0, 2.0, np.nan]).sum() retourne :",o:["3.0","nan","2.0 (nan ignoré)","Erreur"],a:1,
+e:"nan contamine toute opération arithmétique. Pour ignorer : np.nansum, np.nanmean, etc. En pandas, .sum() ignore les NaN par défaut — différence de convention importante."},
+
+{t:"numpy",d:"piege",q:"Comment détecter les nan dans un array a ?",o:["a == np.nan","a is np.nan","np.isnan(a)","a.isna()"],a:2,
+e:"nan != nan (norme IEEE 754) : a == np.nan retourne False partout. Il faut np.isnan(a). (.isna() c'est pandas, pas NumPy.)"},
+
+{t:"numpy",d:"moyen",q:"Que retourne np.argsort(a) ?",o:["Le tableau trié","Les indices qui trieraient le tableau","Les rangs de chaque élément","L'indice du max"],a:1,
+e:"argsort donne les indices tels que a[np.argsort(a)] soit trié. Pour les rangs : argsort de argsort (ou scipy.stats.rankdata). Très utilisé pour trier un array selon un autre."},
+
+{t:"numpy",d:"moyen",q:"np.argmax sur un array contenant plusieurs fois la valeur max ?",o:["Retourne tous les indices","Retourne le premier indice","Retourne le dernier indice","Lève une erreur"],a:1,
+e:"argmax (et argmin) retourne la PREMIÈRE occurrence. Pour toutes : np.flatnonzero(a == a.max())."},
+
+{t:"numpy",d:"piege",q:"M est une matrice (3, 4). Que fait np.sort(M) sans argument axis ?",o:["Trie tous les éléments globalement","Trie chaque colonne","Trie chaque ligne indépendamment (axis=-1 par défaut)","Erreur : axis obligatoire"],a:2,
+e:"Le défaut est axis=-1 (dernier axe) : chaque ligne est triée séparément. Pour un tri global : np.sort(M, axis=None) qui aplatit."},
+
+{t:"numpy",d:"moyen",q:"M.mean(axis=0) sur une matrice (n_lignes, n_colonnes) retourne :",o:["La moyenne de chaque ligne","La moyenne de chaque colonne","La moyenne globale","Un scalaire par défaut"],a:1,
+e:"axis=0 = on RÉDUIT l'axe 0 (les lignes) → il reste une valeur par colonne. Mnémotechnique : axis indique la dimension qui disparaît."},
+
+{t:"numpy",d:"piege",q:"Que fait ce code ?",c:`a = np.arange(3)   # dtype int64
+a += 0.5`,o:["a devient [0.5, 1.5, 2.5]","a devient [0, 1, 2] (troncature)","UFuncTypeError : cast float64 → int64 interdit en place","a devient [1, 2, 3] (arrondi)"],a:2,
+e:"+= opère EN PLACE : impossible de stocker des float dans un buffer int sans cast 'same_kind' → erreur. a = a + 0.5 marche (crée un nouvel array float64)."},
+
+{t:"numpy",d:"moyen",q:"Différence entre np.array(a) et np.asarray(a) si a est déjà un ndarray ?",o:["Aucune","np.array copie par défaut, np.asarray retourne a tel quel (pas de copie)","asarray copie, array non","asarray convertit en float"],a:1,
+e:"np.array(a) copie (copy=True par défaut). np.asarray évite la copie si dtype et type correspondent — à utiliser en entrée de fonction pour la perf."},
+
+{t:"numpy",d:"moyen",q:"L'API moderne recommandée pour l'aléatoire reproductible en NumPy :",o:["np.random.seed(42) puis np.random.normal(...)","rng = np.random.default_rng(42) puis rng.normal(...)","random.seed(42)","np.seed(42)"],a:1,
+e:"default_rng crée un Generator local (PCG64) : pas d'état global, meilleure qualité statistique, parallélisable. np.random.seed est l'API legacy à éviter dans du nouveau code."},
+
+{t:"numpy",d:"moyen",q:"rng.integers(0, 10, size=5) tire des entiers dans :",o:["[0, 10] inclus","[0, 10) — 10 exclu","[1, 10]","(0, 10)"],a:1,
+e:"Borne haute exclue par défaut (endpoint=False), cohérent avec range et les slices Python. L'ancien np.random.randint excluait aussi la borne haute."},
+
+{t:"numpy",d:"piege",q:"Pourquoi np.where(x > 0, np.log(x), 0.0) émet des warnings si x contient des valeurs ≤ 0 ?",o:["np.where est buggé avec log","np.log(x) est évalué sur TOUT x avant la sélection","Le 0.0 force un cast invalide","Ça n'émet pas de warning"],a:1,
+e:"Les arguments de np.where sont évalués entièrement (évaluation eager) : log est appliqué aussi aux valeurs invalides. Solution propre : masquer avant, ou np.log(x, where=x>0, out=...)."},
+
+{t:"numpy",d:"facile",q:"np.ones(3) + np.ones(4) ?",o:["Broadcast vers (4,)","Broadcast vers (3, 4)","ValueError : shapes (3,) et (4,) incompatibles","Concatène en (7,)"],a:2,
+e:"Le broadcasting n'aligne que des dimensions égales ou de taille 1. (3,) vs (4,) : ni l'un ni l'autre → erreur. Pour une grille (3,4) : a[:, None] + b[None, :]."},
+
+{t:"numpy",d:"moyen",q:"a est de shape (n,). Que vaut a[:, None] ?",o:["Une copie de a","Un array (n, 1) — ajout d'un axe, sans copie","Un array (1, n)","Erreur"],a:1,
+e:"None (= np.newaxis) insère un axe de taille 1. Idiome central pour broadcaster : distances par paires, produits extérieurs, etc."},
+
+{t:"numpy",d:"facile",q:"np.diff(a) sur un array de taille n retourne un array de taille :",o:["n","n - 1","n + 1","2n"],a:1,
+e:"diff calcule a[1:] - a[:-1] → n-1 éléments. Source classique d'erreurs d'alignement quand on calcule des rendements et qu'on oublie de décaler."},
+
+{t:"numpy",d:"piege",q:"Pour résoudre Ax = b, la pratique numérique correcte :",o:["x = np.linalg.inv(A) @ b","x = np.linalg.solve(A, b)","Les deux sont équivalentes","x = b / A"],a:1,
+e:"solve factorise (LU) sans former l'inverse : plus rapide ET plus stable numériquement. Calculer inv(A) explicitement amplifie les erreurs d'arrondi — réflexe attendu en entretien quant."}
+);
+
+// ============ PANDAS (30) ============
+BANK.push(
+{t:"pandas",d:"facile",q:"Différence entre df.loc[2] et df.iloc[2] ?",o:["Identiques","loc = label de l'index, iloc = position entière","iloc = label, loc = position","loc ne marche que sur les colonnes"],a:1,
+e:"loc est label-based, iloc position-based. Après un filtre ou un tri, l'index n'est plus 0..n-1 et les deux divergent — source de bugs majeure."},
+
+{t:"pandas",d:"piege",q:"Différence entre groupby('k').agg('mean') et groupby('k').transform('mean') ?",o:["Aucune","transform retourne un objet de MÊME taille que df (broadcast par groupe)","agg est plus lent","transform ignore les NaN, pas agg"],a:1,
+e:"agg réduit (1 ligne par groupe). transform rediffuse la stat sur chaque ligne d'origine — indispensable pour créer des features groupées : df['v'] - df.groupby('k')['v'].transform('mean')."},
+
+{t:"pandas",d:"piege",q:"Que fait df[df.a > 0]['b'] = 1 ?",o:["Assigne 1 à b sur les lignes filtrées","Souvent rien : assignation sur une copie intermédiaire (SettingWithCopyWarning)","Lève toujours une KeyError","Crée une colonne b"],a:1,
+e:"Chained indexing : df[mask] crée (souvent) une copie, l'assignation part dans le vide. La forme correcte : df.loc[df.a > 0, 'b'] = 1. Question quasi systématique."},
+
+{t:"pandas",d:"piege",q:"Merge de df1 (3 lignes avec k='x') et df2 (4 lignes avec k='x') sur k. Combien de lignes pour k='x' ?",o:["3","4","7","12 (produit cartésien)"],a:3,
+e:"Avec des clés dupliquées des DEUX côtés, merge produit toutes les combinaisons : 3×4 = 12. Sur de vraies données, c'est l'explosion mémoire classique. Vérifier avec validate='one_to_one' / 'many_to_one'."},
+
+{t:"pandas",d:"facile",q:"df1.merge(df2, on='k', how='left') :",o:["Garde uniquement les clés communes","Garde toutes les lignes de df1, NaN si pas de correspondance dans df2","Garde toutes les lignes des deux","Garde toutes les lignes de df2"],a:1,
+e:"left = toutes les lignes de gauche conservées ; colonnes de droite à NaN quand la clé est absente. inner = intersection, outer = union."},
+
+{t:"pandas",d:"piege",q:"s1 = pd.Series([1,2,3], index=[0,1,2]) ; s2 = pd.Series([10,20,30], index=[1,2,3]). Que vaut s1 + s2 ?",o:["[11, 22, 33]","[NaN, 12, 23, NaN] (alignement sur l'index)","Erreur : index différents","[10, 21, 32]"],a:1,
+e:"Pandas aligne TOUJOURS sur l'index, jamais sur la position. Index 0 et 3 n'existent que d'un côté → NaN. Pour ignorer l'index : s1.values + s2.values (ou reset_index)."},
+
+{t:"pandas",d:"piege",q:"On insère un NaN dans une colonne de dtype int64. Que devient le dtype ?",o:["int64 (NaN stocké comme 0)","float64 (upcast automatique)","object","Erreur"],a:1,
+e:"np.nan est un float : la colonne entière est upcastée en float64. Pour des entiers nullables : dtype 'Int64' (majuscule, pd.NA). Explique pourquoi des IDs deviennent 1234.0 après un merge."},
+
+{t:"pandas",d:"facile",q:"df.dropna() sans argument supprime :",o:["Les colonnes avec NaN","Les lignes ayant AU MOINS un NaN","Les lignes entièrement NaN","Rien sans inplace=True"],a:1,
+e:"Défauts : axis=0, how='any' → toute ligne contenant un seul NaN saute. how='all' pour ne retirer que les lignes 100% NaN ; subset= pour limiter aux colonnes critiques."},
+
+{t:"pandas",d:"moyen",q:"s.ffill() :",o:["Remplace les NaN par 0","Propage la dernière valeur valide vers l'avant","Interpole linéairement","Supprime les NaN"],a:1,
+e:"Forward fill : chaque NaN prend la dernière observation connue. Standard pour des séries de prix (pas de look-ahead). bfill propage en arrière — attention au biais futur en backtest."},
+
+{t:"pandas",d:"moyen",q:"s.value_counts() et les NaN :",o:["NaN comptés par défaut","NaN exclus par défaut (dropna=True)","NaN provoquent une erreur","NaN comptés comme 0"],a:1,
+e:"value_counts ignore les NaN sauf dropna=False. Si la somme des counts < len(s), penser aux NaN."},
+
+{t:"pandas",d:"moyen",q:"df.sort_values('col') place les NaN :",o:["Au début","À la fin (na_position='last' par défaut)","Les supprime","Erreur"],a:1,
+e:"NaN regroupés à la fin par défaut, quel que soit ascending. na_position='first' pour l'inverse."},
+
+{t:"pandas",d:"facile",q:"s.rolling(20).mean() : que valent les 19 premières valeurs ?",o:["La moyenne partielle disponible","NaN","0","La première valeur de s"],a:1,
+e:"La fenêtre exige 20 points par défaut → NaN avant. min_periods=1 pour accepter des fenêtres partielles. À connaître pour les moyennes mobiles en backtest."},
+
+{t:"pandas",d:"moyen",q:"Rendements simples à partir d'une série de prix p :",o:["p / p.shift(-1) - 1","p / p.shift(1) - 1 (ou p.pct_change())","p.diff() / p","p.shift(1) / p - 1"],a:1,
+e:"r_t = p_t / p_{t-1} - 1 : shift(1) décale vers le passé. shift(-1) utiliserait le prix FUTUR → biais de look-ahead, l'erreur fatale en backtest."},
+
+{t:"pandas",d:"moyen",q:"df.resample('ME').last() échoue. Cause la plus probable :",o:["'ME' n'existe pas","L'index n'est pas un DatetimeIndex","last() n'existe pas sur resample","Il faut groupby avant"],a:1,
+e:"resample exige un index datetime (ou on='col'). Réflexe : df.index = pd.to_datetime(df.index) ou set_index sur la colonne de dates. ('ME' = fin de mois, remplace 'M' déprécié.)"},
+
+{t:"pandas",d:"piege",q:"Différence entre pivot et pivot_table en présence de doublons (index, colonne) ?",o:["Identiques","pivot lève une erreur, pivot_table agrège (mean par défaut)","pivot_table lève une erreur","pivot garde la dernière valeur"],a:1,
+e:"pivot est un pur reshape : doublons → ValueError. pivot_table résout les doublons par agrégation (aggfunc='mean' par défaut — penser à le spécifier !)."},
+
+{t:"pandas",d:"piege",q:"Pourquoi modifier row dans `for i, row in df.iterrows(): row['x'] = 1` ne change pas df ?",o:["Il faut inplace=True","row est une copie (Series), pas une référence ; en plus le dtype peut être casté en object","iterrows est en lecture seule par design","Ça modifie bien df"],a:1,
+e:"iterrows matérialise chaque ligne en Series (copie, dtype commun). Modifications perdues + très lent. Vectoriser, ou à défaut df.at[i, 'x'] = ... ou itertuples."},
+
+{t:"pandas",d:"piege",q:"pd.merge_asof(trades, quotes, on='time') sert à :",o:["Un merge exact sur le timestamp","Joindre chaque trade au dernier quote ≤ son timestamp (nécessite un tri)","Interpoler les quotes","Un merge avec tolérance d'erreur de frappe"],a:1,
+e:"Jointure 'as-of' backward : standard pour aligner tick data (trades sur quotes). Exige les deux tables triées sur la clé ; direction= et tolerance= contrôlent le comportement. Très demandé en entretien de desk."},
+
+{t:"pandas",d:"piege",q:"df.groupby('k').sum() quand k contient des NaN :",o:["NaN forme son propre groupe","Les lignes à clé NaN sont EXCLUES par défaut (dropna=True)","Erreur","NaN remplacés par 0"],a:1,
+e:"Par défaut, groupby jette silencieusement les lignes dont la clé est NaN — des données disparaissent sans erreur. dropna=False pour les garder comme groupe."},
+
+{t:"pandas",d:"moyen",q:"s.idxmax() retourne :",o:["La position entière du max","Le LABEL d'index du max","La valeur max","Tous les labels en cas d'ex æquo"],a:1,
+e:"idxmax retourne le label (premier en cas d'égalité). Pour la position : s.argmax() ou np.argmax(s.values). Sur un index datetime, idxmax donne directement la date du max — pratique."},
+
+{t:"pandas",d:"moyen",q:"s.unique() retourne les valeurs :",o:["Triées","Dans l'ordre de première apparition","Dans un ordre arbitraire","Triées décroissant"],a:1,
+e:"unique préserve l'ordre d'apparition (contrairement à np.unique qui trie). Ne pas supposer un tri."},
+
+{t:"pandas",d:"facile",q:"s.str.upper() sur une série contenant des NaN :",o:["Erreur AttributeError","Les NaN sont propagés tels quels","Les NaN deviennent 'NAN'","Les NaN deviennent des chaînes vides"],a:1,
+e:"L'accesseur .str saute les valeurs manquantes et les propage en NaN — pas d'erreur. Pratique mais peut masquer des problèmes de qualité de données."},
+
+{t:"pandas",d:"moyen",q:"df.apply(f, axis=1) sur 1M de lignes est lent parce que :",o:["axis=1 charge tout en mémoire","C'est une boucle Python ligne à ligne, sans vectorisation","apply recompile f à chaque appel","Ce n'est pas lent"],a:1,
+e:"apply axis=1 = boucle interprétée + création d'une Series par ligne. 100-1000x plus lent qu'une expression vectorisée sur colonnes. Réflexe : reformuler avec des ops colonnes, np.where, np.select."},
+
+{t:"pandas",d:"moyen",q:"sub = df[df.a > 0] puis on veut modifier sub sans warning ni effet de bord. Bonne pratique :",o:["sub = df[df.a > 0].copy()","sub = df[df.a > 0].view()","Utiliser inplace=True","Modifier df directement à la place"],a:0,
+e:"Un filtre peut retourner une view ou une copie selon les cas (ambiguïté à l'origine de SettingWithCopyWarning). .copy() explicite rend l'intention claire et le comportement déterministe (et prépare à Copy-on-Write de pandas 3)."},
+
+{t:"pandas",d:"moyen",q:"pd.concat([df1, df2]) par défaut :",o:["Empile en lignes, aligne les colonnes (NaN si absentes), index conservés tels quels","Joint en colonnes","Exige les mêmes colonnes","Réindexe automatiquement de 0 à n"],a:0,
+e:"axis=0, outer join sur les colonnes, et les index d'origine sont gardés → doublons d'index possibles. ignore_index=True pour réindexer, verify_integrity=True pour détecter les collisions."},
+
+{t:"pandas",d:"piege",q:"Différence clé entre np.nan et pd.NA ?",o:["Aucune","pd.NA propage l'indétermination même en booléen (if pd.NA: → TypeError) et sert aux dtypes nullables","pd.NA est un float comme np.nan","np.nan est plus récent"],a:1,
+e:"np.nan est un float IEEE ; pd.NA est un marqueur générique (Int64, boolean, string). pd.NA en contexte booléen lève TypeError au lieu de valoir True — comportement plus sûr mais surprenant."},
+
+{t:"pandas",d:"moyen",q:"df.duplicated() marque :",o:["Toutes les occurrences des doublons","Toutes les occurrences SAUF la première (keep='first')","Seulement la première occurrence","Les lignes avec NaN"],a:1,
+e:"keep='first' par défaut : la première occurrence est False, les suivantes True. keep=False marque tout le groupe — utile pour auditer."},
+
+{t:"pandas",d:"moyen",q:"s.rank() en cas d'ex æquo utilise par défaut :",o:["method='min'","method='average' (moyenne des rangs)","method='first'","method='dense'"],a:1,
+e:"Les ex æquo reçoivent la moyenne de leurs rangs (1.5, 1.5 plutôt que 1, 2). method='first' départage par ordre d'apparition — important pour construire des signaux de ranking déterministes."},
+
+{t:"pandas",d:"moyen",q:"Convertir une colonne de tickers répétés en dtype 'category' sert surtout à :",o:["Trier alphabétiquement","Réduire fortement la mémoire et accélérer groupby/comparaisons","Empêcher les NaN","Rien, c'est cosmétique"],a:1,
+e:"Les catégories stockent des codes entiers + une table de labels : sur une colonne à faible cardinalité (tickers, secteurs), gain mémoire massif et groupby plus rapide."},
+
+{t:"pandas",d:"facile",q:"s.between(2, 5) :",o:["Bornes exclues","Bornes incluses par défaut (inclusive='both')","Borne gauche incluse seulement","Retourne les valeurs, pas un masque"],a:1,
+e:"between retourne un masque booléen avec bornes incluses par défaut ; inclusive='neither'/'left'/'right' pour ajuster."},
+
+{t:"pandas",d:"piege",q:"df['r'] = df.groupby('ticker')['px'].pct_change() : pourquoi est-ce déjà correct sans transform ?",o:["Ce n'est pas correct, il faut transform","pct_change sur un groupby retourne un objet aligné de même taille que df","groupby trie les données d'abord","pct_change ignore les groupes"],a:1,
+e:"Certaines méthodes de groupby (pct_change, shift, diff, cumsum, rank...) sont des 'transformations' : elles préservent la taille et l'alignement. Le point clé : shift groupé évite de mélanger le dernier prix d'un ticker avec le premier du suivant."}
+);
+
+// ============ PYTHON (27) ============
+BANK.push(
+{t:"python",d:"piege",q:"Que retourne f() appelé deux fois de suite ?",c:`def f(x=[]):
+    x.append(1)
+    return len(x)`,o:["1 puis 1","1 puis 2","Erreur","2 puis 2"],a:1,
+e:"L'argument par défaut mutable est évalué UNE fois, à la définition : le même objet liste persiste entre les appels. Idiome correct : x=None puis x = [] if x is None else x."},
+
+{t:"python",d:"piege",q:"Que print ce code ?",c:`fs = [lambda: i for i in range(3)]
+print([f() for f in fs])`,o:["[0, 1, 2]","[2, 2, 2]","[0, 0, 0]","Erreur"],a:1,
+e:"Late binding : les lambdas capturent la VARIABLE i, pas sa valeur au moment de la création. Après la boucle, i == 2. Fix : lambda i=i: i (capture par défaut)."},
+
+{t:"python",d:"piege",q:"Que vaut x ?",c:`l = [3, 1, 2]
+x = l.sort()`,o:["[1, 2, 3]","None","[3, 1, 2]","Erreur"],a:1,
+e:"list.sort() trie EN PLACE et retourne None (convention Python pour les mutations). x = sorted(l) pour récupérer une nouvelle liste triée. Bug silencieux ultra-classique."},
+
+{t:"python",d:"piege",q:"Que vaut m après m[0][0] = 9 ?",c:`m = [[0] * 3] * 2
+m[0][0] = 9`,o:["[[9, 0, 0], [0, 0, 0]]","[[9, 0, 0], [9, 0, 0]]","[[9, 9, 9], [0, 0, 0]]","Erreur"],a:1,
+e:"[liste] * 2 duplique la RÉFÉRENCE : les deux lignes sont le même objet. Idiome correct : [[0]*3 for _ in range(2)]. ([0]*3 interne est sûr car les int sont immuables)."},
+
+{t:"python",d:"piege",q:"Que se passe-t-il ?",c:`t = (1, [2])
+t[1] += [3]`,o:["t devient (1, [2, 3]) sans erreur","TypeError, et t reste (1, [2])","TypeError, MAIS t vaut (1, [2, 3])","SyntaxError"],a:2,
+e:"+= fait deux choses : list.__iadd__ mute la liste (réussit), puis tente t[1] = ... sur un tuple (échoue). Résultat paradoxal : exception levée ET mutation effectuée. Question culte."},
+
+{t:"python",d:"moyen",q:"copy.copy(d) vs copy.deepcopy(d) pour d = {'a': [1, 2]} ?",o:["Identiques ici","copy partage la liste interne, deepcopy la duplique récursivement","deepcopy partage la liste","copy ne marche pas sur les dicts"],a:1,
+e:"Copie superficielle = nouveau conteneur, mêmes objets internes : modifier d['a'] via la copie modifie l'original. deepcopy duplique tout le graphe d'objets."},
+
+{t:"python",d:"piege",q:"Que vaut list(g) ?",c:`g = (x**2 for x in range(4))
+s = sum(g)
+res = list(g)`,o:["[0, 1, 4, 9]","[] — le générateur est épuisé","[14]","Erreur"],a:1,
+e:"Un générateur ne se parcourt qu'UNE fois : sum l'a consommé. list(g) → []. Bug fréquent quand on passe un générateur à plusieurs fonctions. Si réutilisation : matérialiser en liste."},
+
+{t:"python",d:"facile",q:"zip([1, 2, 3], ['a', 'b']) produit :",o:["Une erreur","(1,'a'), (2,'b') — s'arrête au plus court","(1,'a'), (2,'b'), (3, None)","(1,'a'), (2,'b'), (3,'b')"],a:1,
+e:"zip s'arrête silencieusement au plus court itérable. Pour lever une erreur en cas de tailles différentes : zip(..., strict=True) (Python 3.10+)."},
+
+{t:"python",d:"piege",q:"Que vaut round(2.5) en Python 3 ?",o:["3","2","2.5","Dépend de la plateforme"],a:1,
+e:"Python 3 utilise l'arrondi bancaire (round half to even) : 2.5 → 2, 3.5 → 4. Réduit le biais statistique d'arrondi systématique vers le haut. round(0.5) = 0. Piège favori des entretiens quant."},
+
+{t:"python",d:"piege",q:"Que vaut -7 // 2 ?",o:["-3","-4","3","-3.5"],a:1,
+e:"// est la division PLANCHER (vers -inf), pas la troncature : -3.5 → -4. En C/Java, -7/2 = -3 (troncature vers zéro). Source d'erreurs en portage de code."},
+
+{t:"python",d:"piege",q:"Que vaut -7 % 2 ?",o:["-1","1","0","-7"],a:1,
+e:"Le reste a le signe du DIVISEUR en Python : -7 = -4*2 + 1 → 1. Cohérent avec le floor division. En C, -7 % 2 = -1. Utile : x % n est toujours dans [0, n) pour n > 0."},
+
+{t:"python",d:"moyen",q:"Que vaut True + True ?",o:["Erreur","2","True","1"],a:1,
+e:"bool est une sous-classe d'int : True == 1, False == 0. D'où l'idiome sum(x > 0 for x in data) pour compter. Mais aussi des bugs : True in [1] → True."},
+
+{t:"python",d:"piege",q:"any([]) et all([]) valent respectivement :",o:["False et False","False et True","True et False","Erreur et Erreur"],a:1,
+e:"Conventions logiques sur l'ensemble vide : any([]) = False (pas de témoin), all([]) = True (vérité vide, aucun contre-exemple). all() à True sur une liste vide piège souvent les validations."},
+
+{t:"python",d:"moyen",q:"Construire une grande chaîne par s += morceau dans une boucle est :",o:["Optimal","O(n²) au total : str est immuable, chaque += recopie ; utiliser ''.join(liste)","O(n log n)","Interdit"],a:1,
+e:"Chaque concaténation crée une nouvelle chaîne et recopie l'existant. Accumuler dans une liste puis ''.join(parts) est O(n). (CPython a une optimisation fragile, ne pas s'y fier.)"},
+
+{t:"python",d:"moyen",q:"Différence entre is et == ?",o:["Synonymes","is compare l'IDENTITÉ (même objet en mémoire), == la valeur","== compare l'identité","is est plus rapide donc préférable partout"],a:1,
+e:"[1,2] == [1,2] → True ; [1,2] is [1,2] → False. Réserver is à None/True/False (x is None). Le faire marcher sur des petits ints (cache -5..256) est un accident d'implémentation."},
+
+{t:"python",d:"facile",q:"d = {[1, 2]: 'x'} ?",o:["Crée le dict","TypeError : une liste n'est pas hashable","KeyError","Convertit la liste en tuple"],a:1,
+e:"Les clés de dict (et éléments de set) doivent être hashables, donc immuables en pratique. Utiliser un tuple : d[(1, 2)] = 'x'."},
+
+{t:"python",d:"piege",q:"Que vaut [1, 2, 3][5:] ?",o:["IndexError","[]","None","[3]"],a:1,
+e:"Le SLICING est tolérant aux bornes hors limites → liste vide. L'indexation directe [1,2,3][5] lève IndexError. Asymétrie pratique mais qui masque parfois des bugs d'indice."},
+
+{t:"python",d:"piege",q:"nan = float('nan'). Que vaut nan in [nan] ?",o:["False, car nan != nan","True","Erreur","nan"],a:1,
+e:"Les conteneurs testent d'abord l'IDENTITÉ (is) avant l'égalité : c'est le même objet → True. Mais float('nan') in [float('nan')] → False (deux objets distincts). Piège à deux étages."},
+
+{t:"python",d:"piege",q:"Que retourne f() ?",c:`def f():
+    try:
+        return 1
+    finally:
+        return 2`,o:["1","2","1 puis 2","Erreur"],a:1,
+e:"finally s'exécute TOUJOURS, et un return dans finally écrase celui du try (et avalerait même une exception). À ne jamais faire en pratique, mais à savoir."},
+
+{t:"python",d:"moyen",q:"Trier des trades par prix décroissant PUIS par timestamp croissant en cas d'égalité :",o:["Impossible en un seul sort","sorted(trades, key=lambda t: (-t.price, t.ts)) — ou deux tris successifs car sorted est STABLE","sorted(..., reverse=True) suffit","Il faut un comparateur cmp"],a:1,
+e:"sorted/list.sort sont stables : l'ordre relatif des ex æquo est préservé. Deux approches : clé composite (avec négation pour inverser un champ numérique) ou tri par clé secondaire puis primaire."},
+
+{t:"python",d:"moyen",q:"m = [[1, 2], [3, 4]]. Que fait list(zip(*m)) ?",o:["Aplatit m","Transpose : [(1, 3), (2, 4)]","Duplique m","Erreur"],a:1,
+e:"*m dépaquette les lignes comme arguments de zip, qui les recombine par position → transposition. Idiome compact à connaître (en numérique, np.array(m).T reste préférable)."},
+
+{t:"python",d:"facile",q:"Depuis Python 3.7, l'ordre des clés d'un dict :",o:["Est arbitraire","Suit l'ordre d'insertion (garanti par le langage)","Est trié","Dépend du hash"],a:1,
+e:"L'ordre d'insertion est garanti par la spec depuis 3.7. OrderedDict ne reste utile que pour move_to_end ou l'égalité sensible à l'ordre."},
+
+{t:"python",d:"moyen",q:"Tester x in container sur 1M d'éléments : list vs set ?",o:["Équivalents","set : O(1) moyen (hash) ; list : O(n) (scan linéaire)","list plus rapide car contiguë","set : O(log n)"],a:1,
+e:"Le test d'appartenance sur une liste parcourt tout ; sur un set/dict c'est un lookup hash. Convertir en set avant une boucle de tests est souvent LE fix de perf demandé en entretien."},
+
+{t:"python",d:"moyen",q:"Pour du calcul pur Python CPU-bound, le module threading :",o:["Divise le temps par le nombre de cœurs","N'apporte rien : le GIL n'exécute qu'un thread Python à la fois","Est plus rapide que multiprocessing","Désactive le GIL automatiquement"],a:1,
+e:"Le GIL sérialise l'exécution du bytecode Python. threading n'aide que pour l'I/O-bound. Pour le CPU-bound : multiprocessing, ou NumPy/Numba qui relâchent le GIL dans le code C."},
+
+{t:"python",d:"moyen",q:"Que manque-t-il pour que compteur fonctionne ?",c:`def make_counter():
+    n = 0
+    def inc():
+        n += 1
+        return n
+    return inc`,o:["Rien, ça marche","nonlocal n dans inc (sinon UnboundLocalError)","global n","return inc()"],a:1,
+e:"n += 1 fait de n une variable LOCALE à inc (assignation), lue avant d'être définie → UnboundLocalError. nonlocal n permet de rebinder la variable de la closure englobante."},
+
+{t:"python",d:"facile",q:"a = b = []. Que vaut a après b.append(1) ?",o:["[]","[1]","Erreur","None"],a:1,
+e:"L'assignation multiple lie a et b au MÊME objet. Toute mutation via l'un est visible via l'autre. Pour deux listes distinctes : a, b = [], []."},
+
+{t:"python",d:"moyen",q:"defaultdict(list) par rapport à un dict classique :",o:["Trie les clés","Crée automatiquement une liste vide au premier accès d'une clé absente (pas de KeyError)","Interdit les doublons","Est plus lent dans tous les cas"],a:1,
+e:"d[k].append(v) marche directement sans vérifier l'existence de k. Idéal pour grouper (ordres par ticker, etc.). Attention : un simple ACCÈS en lecture crée aussi la clé."}
+);
+
+// ============ NUMÉRIQUE / MATH (17) ============
+BANK.push(
+{t:"math",d:"facile",q:"0.1 + 0.2 == 0.3 vaut :",o:["True","False","Dépend de la machine","Erreur"],a:1,
+e:"0.1 et 0.2 n'ont pas de représentation binaire exacte (IEEE 754) : la somme vaut 0.30000000000000004. Comparer avec math.isclose / np.isclose. LA question d'échauffement en entretien quant."},
+
+{t:"math",d:"piege",q:"Pour calculer log(1 + x) avec x ≈ 1e-15, on utilise :",o:["np.log(1 + x)","np.log1p(x)","np.log(x) + 1","Équivalents"],a:1,
+e:"1 + 1e-15 est arrondi en float64 : on perd toute l'information de x (cancellation). log1p évalue directement le développement précis. Idem expm1 pour exp(x) - 1. Pertinent dès qu'on manipule petits taux ou spreads."},
+
+{t:"math",d:"moyen",q:"np.exp(1000) retourne :",o:["Une grande valeur exacte","inf (avec RuntimeWarning overflow)","Erreur OverflowError","nan"],a:1,
+e:"Le max d'un float64 est ~1.8e308 ; exp(1000) ≈ 1e434 déborde → inf en NumPy (warning). math.exp(1000), lui, lève OverflowError. inf se propage ensuite dans tous les calculs."},
+
+{t:"math",d:"piege",q:"Implémentation numériquement stable de softmax(z) :",o:["exp(z) / exp(z).sum()","exp(z - z.max()) / exp(z - z.max()).sum()","log(exp(z))","exp(z) / len(z)"],a:1,
+e:"Soustraire le max ne change pas le résultat (invariance par translation) mais garantit que le plus grand exposant est 0 → pas d'overflow. Idiome standard en ML et en pricing par simulation."},
+
+{t:"math",d:"moyen",q:"L'epsilon machine en float64 (np.finfo(np.float64).eps) vaut environ :",o:["1e-8","2.2e-16","1e-300","1e-32"],a:1,
+e:"≈ 2.22e-16 : le plus petit ε tel que 1 + ε ≠ 1. Donne ~15-16 chiffres significatifs. En float32 : ≈ 1.19e-7 (~7 chiffres) — d'où la prudence avec les GPU en float32 pour la finance."},
+
+{t:"math",d:"piege",q:"L'addition en flottants est :",o:["Associative et commutative","Commutative mais PAS associative : (a+b)+c ≠ a+(b+c) en général","Associative mais pas commutative","Exacte si les nombres sont < 1"],a:1,
+e:"Chaque opération arrondit : l'ordre de sommation change le résultat. Conséquences réelles : sommes parallèles non reproductibles, np.sum (pairwise) plus précis qu'une boucle naïve, algorithme de Kahan."},
+
+{t:"math",d:"piege",q:"Calculer la variance via E[X²] − E[X]² sur des prix autour de 10 000 avec un écart-type de 0.01 :",o:["Méthode recommandée car en une passe","Catastrophique : soustraction de deux grands nombres quasi égaux → cancellation, variance possiblement négative","Exacte en float64","Équivalente à np.var"],a:1,
+e:"E[X²] ≈ 1e8 et E[X]² ≈ 1e8 : leur différence (~1e-4) est noyée dans l'erreur d'arrondi. Centrer d'abord (E[(X−μ)²]) ou utiliser Welford. Question d'entretien quant très fréquente."},
+
+{t:"math",d:"piege",q:"np.var(x) et pd.Series(x).var() donnent des résultats différents. Pourquoi ?",o:["Bug pandas","NumPy : ddof=0 (variance biaisée, /n) ; pandas : ddof=1 (sans biais, /(n−1))","Pandas ignore les NaN donc change n","NumPy calcule en float32"],a:1,
+e:"Convention différente par défaut : np.var(x) divise par n, pandas par n−1. Sur petits échantillons l'écart est significatif. Toujours expliciter ddof. (La réponse C est vraie aussi pour les NaN, mais la cause systématique est ddof.)"},
+
+{t:"math",d:"moyen",q:"Générer des gaussiennes corrélées de covariance Σ à partir de z ~ N(0, I) :",o:["x = Σ @ z","x = L @ z avec L = np.linalg.cholesky(Σ)","x = sqrt(Σ) * z élément par élément","x = Σ² @ z"],a:1,
+e:"Si x = Lz alors Cov(x) = L Lᵀ = Σ. Cholesky est la factorisation standard (Σ doit être définie positive). Au cœur de tout Monte Carlo multi-actifs — à savoir coder de tête."},
+
+{t:"math",d:"moyen",q:"Un nombre de conditionnement κ(A) ≈ 1e12 pour résoudre Ax = b en float64 signifie :",o:["La solution est exacte","On perd ~12 chiffres significatifs : il ne reste que ~4 chiffres fiables","Le calcul sera 1e12 fois plus lent","A n'est pas inversible"],a:1,
+e:"Règle d'or : chiffres perdus ≈ log10(κ). float64 a ~16 chiffres → 16 − 12 = 4 fiables. Typique des matrices de covariance mal conditionnées ; d'où régularisation ou shrinkage en pratique."},
+
+{t:"math",d:"moyen",q:"np.float32 offre environ combien de chiffres décimaux significatifs ?",o:["16","7","32","3"],a:1,
+e:"float32 : mantisse 24 bits → ~7 chiffres ; float64 : 53 bits → ~15-16. Sommer des millions de petites valeurs en float32 accumule une erreur visible — penser à accumuler en float64."},
+
+{t:"math",d:"piege",q:"np.round(0.5) et np.round(1.5) valent :",o:["1.0 et 2.0","0.0 et 2.0 (arrondi au pair)","1.0 et 1.0","0.0 et 1.0"],a:1,
+e:"Comme round() Python, NumPy arrondit au pair le plus proche : 0.5 → 0, 1.5 → 2, 2.5 → 2. Évite le biais d'arrondi systématique sur de grandes sommes (pertinent en comptabilité de PnL)."},
+
+{t:"math",d:"moyen",q:"Avantage clé des log-rendements r = ln(p_t / p_{t-1}) sur les rendements simples :",o:["Toujours positifs","Additifs dans le TEMPS : le rendement sur n périodes est la somme des log-rendements","Additifs en cross-section pour un portefeuille","Insensibles aux dividendes"],a:1,
+e:"ln(p_n/p_0) = Σ ln(p_t/p_{t-1}) : l'agrégation temporelle est une somme. En revanche, le rendement d'un portefeuille est la moyenne pondérée des rendements SIMPLES, pas des logs — les deux propriétés sont incompatibles."},
+
+{t:"math",d:"moyen",q:"Annualiser une volatilité journalière σ_d (rendements supposés iid) :",o:["σ_d × 252","σ_d × √252","σ_d × √365","σ_d / √252"],a:1,
+e:"La VARIANCE est additive sous iid : σ²_annuel = 252 σ²_d → σ_annuel = σ_d √252 (252 jours de bourse). La racine vient de la variance, pas du temps calendaire."},
+
+{t:"math",d:"facile",q:"np.random.default_rng().uniform() tire dans :",o:["[0, 1]","[0, 1) — 1 exclu","(0, 1)","(0, 1]"],a:1,
+e:"Borne haute exclue. Conséquence pratique : np.log(u) est sûr seulement si on garantit u > 0 — uniform peut retourner exactement 0.0. Pour l'inverse-transform sampling, penser à 1 - u ou clipper."},
+
+{t:"math",d:"moyen",q:"En Python pur, 2**10000 :",o:["OverflowError","Calcule exactement : les int Python sont à précision arbitraire","Retourne inf","Wrap comme en C"],a:1,
+e:"Les int Python grandissent sans limite (au prix de la perf). Contraste avec np.int64 qui déborde silencieusement. float(2**10000) en revanche → OverflowError."},
+
+{t:"math",d:"piege",q:"x = np.arange(5). Que vaut x / x.sum() si on le recalcule après x = x - x.mean() ? Le piège général :",o:["Aucun piège","Après centrage, x.sum() ≈ 0 mais pas exactement 0 (erreurs d'arrondi) : division par un quasi-zéro → valeurs énormes","x.sum() vaut exactement 0 donc ZeroDivisionError","NumPy normalise automatiquement"],a:1,
+e:"La somme d'un vecteur centré vaut ~1e-16, pas 0 : pas d'erreur levée, juste des résultats absurdes (1e16). Réflexe : tester |dénominateur| < tol avant de normaliser. (Ici avec des entiers exacts on aurait 0/0 → nan + warning, le piège dépend du dtype.)"}
+);
+
+// ============ NUMPY AVANCÉ (+70) — toujours ajouter en fin de banque (les indices servent d'ID pour le marquage) ============
+BANK.push(
+{t:"numpy",d:"piege",q:"Que vaut a après ce code ?",c:`a = np.zeros(3)
+idx = [0, 0, 1]
+a[idx] += 1`,o:["[2., 1., 0.]","[1., 1., 0.]","[3., 0., 0.]","Erreur"],a:1,
+e:"a[idx] += 1 est bufferisé : les indices dupliqués ne sont incrémentés qu'une fois. Pour accumuler sur indices répétés : np.add.at(a, idx, 1) → [2,1,0]. Piège redoutable pour les agrégations par bucket."},
+
+{t:"numpy",d:"moyen",q:"a = np.zeros(3) ; a[[0, 0]] = [5, 9]. Que vaut a[0] ?",o:["5","9 (la dernière écriture gagne)","14","Erreur : indice dupliqué"],a:1,
+e:"En assignation fancy avec indices dupliqués, les écritures se font dans l'ordre : la dernière écrase. Pas d'erreur, pas de somme."},
+
+{t:"numpy",d:"piege",q:"X est (3, 4). Pourquoi X - X.mean(axis=1) lève une erreur ?",o:["mean(axis=1) est invalide","Le résultat (3,) ne se broadcast pas avec (3, 4) — il faut keepdims=True ou [:, None]","Il faut axis=0","Ça ne lève pas d'erreur"],a:1,
+e:"Le broadcasting aligne par la DROITE : (3,4) vs (3,) compare 4 et 3 → échec. X - X.mean(axis=1, keepdims=True) garde la shape (3,1) qui broadcast correctement. Erreur ultra-courante en normalisation."},
+
+{t:"numpy",d:"moyen",q:"np.einsum('ij,jk->ik', A, B) calcule :",o:["Le produit élément par élément","Le produit matriciel A @ B","La trace de AB","Le produit extérieur"],a:1,
+e:"L'indice répété j est sommé, i et k restent → produit matriciel. einsum généralise dot/outer/trace avec une notation explicite — apprécié en entretien pour montrer la maîtrise."},
+
+{t:"numpy",d:"moyen",q:"np.einsum('ii->', A) calcule :",o:["La diagonale","La trace (somme de la diagonale)","Le déterminant","La somme totale"],a:1,
+e:"'ii' itère sur la diagonale, '->' (sortie vide) somme tout → trace. 'ii->i' donnerait la diagonale elle-même."},
+
+{t:"numpy",d:"moyen",q:"Différence entre np.concatenate([a, b]) et np.stack([a, b]) ?",o:["Aucune","concatenate joint le long d'un axe EXISTANT ; stack crée un NOUVEL axe (shapes identiques requises)","stack aplatit d'abord","concatenate exige des shapes identiques"],a:1,
+e:"Deux vecteurs (3,) : concatenate → (6,), stack → (2, 3). stack exige des shapes strictement égales."},
+
+{t:"numpy",d:"facile",q:"a et b sont de shape (3,). np.vstack([a, b]) donne :",o:["(6,)","(2, 3)","(3, 2)","Erreur"],a:1,
+e:"vstack empile en lignes : chaque vecteur 1D devient une ligne → (2,3). hstack sur du 1D concatène → (6,)."},
+
+{t:"numpy",d:"moyen",q:"np.repeat([1, 2], 2) et np.tile([1, 2], 2) donnent :",o:["[1,1,2,2] et [1,2,1,2]","[1,2,1,2] et [1,1,2,2]","Identiques","[1,1,2,2] pour les deux"],a:0,
+e:"repeat répète chaque ÉLÉMENT (1,1,2,2) ; tile répète le TABLEAU entier (1,2,1,2). Confusion fréquente en construction de grilles."},
+
+{t:"numpy",d:"moyen",q:"np.unique(a) retourne les valeurs :",o:["Dans l'ordre d'apparition","TRIÉES (et return_counts=True donne les effectifs)","Dans un ordre arbitraire","Avec leurs doublons"],a:1,
+e:"Contrairement à pd.Series.unique (ordre d'apparition), np.unique TRIE. return_counts/return_index/return_inverse ajoutent les infos associées."},
+
+{t:"numpy",d:"piege",q:"np.searchsorted(a, v) suppose que :",o:["Rien de particulier","a est TRIÉ — sinon le résultat est silencieusement faux","v est trié","a ne contient pas de doublons"],a:1,
+e:"C'est une recherche binaire O(log n) : sur un tableau non trié, aucun warning, juste un résultat faux. Très utilisé pour mapper des timestamps sur une grille."},
+
+{t:"numpy",d:"piege",q:"np.interp(x, xp, fp) pour x HORS de l'intervalle [xp[0], xp[-1]] :",o:["Extrapole linéairement","Retourne la valeur de bord (clamp) — pas d'extrapolation","Retourne nan","Lève une erreur"],a:1,
+e:"interp clampe aux bornes par défaut (left=/right= pour changer). Piège sur les courbes de taux : au-delà du dernier pilier, la courbe devient plate sans prévenir."},
+
+{t:"numpy",d:"piege",q:"np.array([-2.7, 2.7]).astype(int) donne :",o:["[-3, 2] (floor)","[-2, 2] (troncature vers zéro)","[-3, 3] (arrondi)","Erreur"],a:1,
+e:"astype tronque vers zéro (comme int() en C), ce n'est NI un arrondi NI un floor : -2.7 → -2. Pour arrondir : np.round avant ; pour floor : np.floor."},
+
+{t:"numpy",d:"facile",q:"Compter les éléments positifs d'un array a :",o:["len(a > 0)","(a > 0).sum()","a.count(lambda x: x > 0)","np.count(a > 0)"],a:1,
+e:"True vaut 1 à la somme : (a>0).sum() compte les positifs. len(a>0) retourne la taille totale (le masque a la même taille que a). np.count_nonzero(a>0) marche aussi."},
+
+{t:"numpy",d:"piege",q:"np.array_equal([1., np.nan], [1., np.nan]) vaut :",o:["True","False (nan != nan) — utiliser equal_nan=True","nan","Erreur"],a:1,
+e:"array_equal compare avec == : nan != nan → False. np.array_equal(a, b, equal_nan=True) traite les nan comme égaux. Même piège pour np.allclose (equal_nan=True)."},
+
+{t:"numpy",d:"piege",q:"np.isclose(a, b) est-il symétrique en a et b ?",o:["Oui, parfaitement","Non : le critère est |a−b| ≤ atol + rtol·|b| — la tolérance dépend de b","Oui si atol=0","Non, il dépend de a"],a:1,
+e:"La tolérance relative est calculée sur le SECOND argument : isclose(a, b) peut différer de isclose(b, a) dans les cas limites. math.isclose, lui, est symétrique (max des deux)."},
+
+{t:"numpy",d:"facile",q:"Différence entre np.maximum(a, b) et np.max(a) ?",o:["Synonymes","maximum = max élément par élément entre deux arrays ; max = réduction d'un seul array","maximum est plus rapide","max compare deux arrays"],a:1,
+e:"np.maximum(a, 0) est l'idiome du ReLU / payoff call : max(x, 0) élément par élément. np.max réduit. Confondre les deux donne des erreurs de shape."},
+
+{t:"numpy",d:"moyen",q:"Récupérer les 10 plus grandes valeurs d'un array d'un million d'éléments, méthode optimale :",o:["np.sort(a)[-10:]","np.argpartition(a, -10)[-10:] — O(n) au lieu de O(n log n)","a.max() dans une boucle","np.unique(a)[-10:]"],a:1,
+e:"argpartition fait une sélection partielle en O(n) : les 10 derniers indices contiennent le top-10 (non trié entre eux — re-trier ces 10 si besoin). Question de perf classique pour les signaux top-k."},
+
+{t:"numpy",d:"facile",q:"np.percentile(a, 50) correspond à :",o:["La moyenne","La médiane (interpolation linéaire par défaut)","Le mode","Le 50e élément"],a:1,
+e:"Le 50e percentile est la médiane. Entre deux points de données, NumPy interpole linéairement par défaut (paramètre method)."},
+
+{t:"numpy",d:"moyen",q:"Différence entre np.quantile et np.percentile ?",o:["Aucune","quantile prend q dans [0, 1], percentile dans [0, 100]","quantile trie, pas percentile","percentile gère les nan"],a:1,
+e:"Même calcul, échelle différente : np.quantile(a, 0.95) == np.percentile(a, 95). Mélanger les échelles donne des résultats absurdes sans erreur."},
+
+{t:"numpy",d:"piege",q:"X contient 250 observations (lignes) de 5 actifs (colonnes). np.cov(X) retourne :",o:["La matrice de covariance 5×5 des actifs","Une matrice 250×250 : rowvar=True par défaut, chaque LIGNE est traitée comme une variable","La covariance globale","Erreur"],a:1,
+e:"Convention inverse de l'intuition data-science : np.cov suppose les variables en LIGNES. Pour la matrice 5×5 : np.cov(X, rowvar=False) ou np.cov(X.T). Piège fréquent (et coûteux en mémoire)."},
+
+{t:"numpy",d:"piege",q:"np.cov utilise par défaut ddof = ... alors que np.var utilise ddof = ... :",o:["1 et 1","1 et 0 — np.cov est sans biais par défaut, np.var est biaisée","0 et 1","0 et 0"],a:1,
+e:"Incohérence interne de NumPy : cov normalise par n−1, var par n. Une matrice de covariance recomposée à partir de np.var et np.cov mélange les conventions. Toujours expliciter ddof."},
+
+{t:"numpy",d:"facile",q:"La diagonale de np.corrcoef(X) vaut :",o:["Les variances","Toujours 1 (corrélation de chaque variable avec elle-même)","0","Les écarts-types"],a:1,
+e:"corr(x, x) = 1 par construction. Hors diagonale, les valeurs sont dans [−1, 1] (aux erreurs d'arrondi près — on peut voir 1.0000000002, à clipper avant un Cholesky)."},
+
+{t:"numpy",d:"moyen",q:"rng.choice(a, size=5) par défaut tire :",o:["Sans remise","AVEC remise (replace=True) — des doublons sont possibles","Toujours des valeurs distinctes","Les 5 premiers éléments"],a:1,
+e:"replace=True par défaut. Pour un échantillon sans remise : replace=False (exige size ≤ len(a)). Important pour bootstrap (avec remise) vs sous-échantillonnage (sans)."},
+
+{t:"numpy",d:"moyen",q:"Différence entre rng.shuffle(a) et rng.permutation(a) ?",o:["Aucune","shuffle mélange EN PLACE (retourne None) ; permutation retourne une copie mélangée","permutation est en place","shuffle copie"],a:1,
+e:"x = rng.shuffle(a) → x est None et a est modifié. permutation laisse a intact. Même piège que list.sort() vs sorted()."},
+
+{t:"numpy",d:"piege",q:"rng.normal(0, 4, n) tire des gaussiennes de :",o:["Variance 4","Écart-type 4 (donc variance 16)","Variance 2","Écart-type 2"],a:1,
+e:"Le second paramètre est scale = ÉCART-TYPE, pas la variance. Pour une variance de 4 : scale=2 ou scale=np.sqrt(4). Erreur de calibration Monte Carlo très répandue."},
+
+{t:"numpy",d:"moyen",q:"counts, edges = np.histogram(a, bins=10). Tailles de counts et edges ?",o:["10 et 10","10 et 11 — il y a un bord de plus que de classes","11 et 10","10 et 9"],a:1,
+e:"n classes = n+1 bords. Pour tracer : utiliser edges[:-1] ou les centres (edges[:-1]+edges[1:])/2. Erreur d'alignement classique en plotting."},
+
+{t:"numpy",d:"moyen",q:"np.inf - np.inf vaut :",o:["0","nan","inf","Erreur"],a:1,
+e:"inf − inf est une forme indéterminée → nan (IEEE 754). De même inf/inf et 0·inf. Un inf qui apparaît en amont ressort souvent en nan plus loin — remonter à la source."},
+
+{t:"numpy",d:"moyen",q:"np.sort sur un array contenant des nan les place :",o:["Au début","À la FIN du tableau trié","N'importe où","Lève une erreur"],a:1,
+e:"Convention NumPy : nan considérés comme plus grands que tout au tri → en fin. Pratique, mais signifie qu'un a_sorted[-1] peut être nan."},
+
+{t:"numpy",d:"piege",q:"np.argmax(np.array([1.0, np.nan, 3.0])) retourne :",o:["2 (indice de 3.0)","1 (l'indice du nan)","0","Erreur"],a:1,
+e:"Les comparaisons avec nan se propagent dans la réduction : max et argmax retournent le nan. Utiliser np.nanargmax / np.nanmax pour l'ignorer."},
+
+{t:"numpy",d:"piege",q:"np.sum([]), np.prod([]) et np.max([]) valent respectivement :",o:["0, 0, 0","0.0, 1.0, et une ERREUR (max d'un vide n'a pas d'élément neutre)","0, 1, -inf","nan, nan, nan"],a:1,
+e:"Somme vide = 0 (neutre de +), produit vide = 1 (neutre de ×). max n'a pas de neutre → ValueError. Python : max(seq, default=...) permet de gérer le cas vide."},
+
+{t:"numpy",d:"facile",q:"np.array([1, 2], dtype=np.int64) + 0.5 produit un array de dtype :",o:["int64","float64 (promotion de type)","object","Erreur"],a:1,
+e:"L'opération promeut vers le type le plus général : int + float → float64. (Rappel : c'est += qui échoue car il impose le dtype de gauche.)"},
+
+{t:"numpy",d:"moyen",q:"a[::-1] (inversion) :",o:["Copie le tableau","Retourne une VIEW avec un stride négatif — O(1), modifier l'un modifie l'autre","Copie seulement en 2D","Modifie a en place"],a:1,
+e:"L'inversion par slicing ne copie rien : elle inverse le stride. Gratuit en mémoire, mais attention aux effets de bord et à la non-contiguïté."},
+
+{t:"numpy",d:"piege",q:"Différence entre a[:] = 0 et a = 0 ?",o:["Identiques","a[:] = 0 remplit le tableau EN PLACE (les views le voient) ; a = 0 rebinde juste le nom","a = 0 remplit en place","a[:] = 0 lève une erreur"],a:1,
+e:"a[:] = 0 écrit dans le buffer existant : toutes les références/views voient le changement. a = 0 fait pointer le nom vers l'entier 0, l'array d'origine survit ailleurs."},
+
+{t:"numpy",d:"piege",q:"np.vectorize(ma_fonction) rend le calcul :",o:["Aussi rapide qu'une vraie ufunc C","À peine plus rapide qu'une boucle : c'est une boucle Python déguisée (commodité d'API seulement)","10x plus rapide","Parallèle"],a:1,
+e:"La doc le dit elle-même : np.vectorize est fourni pour la commodité, pas la performance. La vraie vectorisation = opérations NumPy natives ou Numba/Cython."},
+
+{t:"numpy",d:"moyen",q:"np.array([1.0]) / 0.0 :",o:["ZeroDivisionError comme en Python","[inf] avec un RuntimeWarning — pas d'exception","[nan]","[0.]"],a:1,
+e:"NumPy suit IEEE 754 : 1/0 → inf, 0/0 → nan, avec warning mais sans exception (contrairement au float Python). np.errstate(divide='raise') pour forcer l'exception."},
+
+{t:"numpy",d:"facile",q:"Mémoire occupée par np.zeros((1000, 1000)) (float64) :",o:["1 Mo","8 Mo (10⁶ × 8 octets)","64 Mo","100 Ko"],a:1,
+e:"float64 = 8 octets. 10⁶ éléments → 8 Mo. Réflexe de dimensionnement : une matrice 10⁵×10⁵ en float64 = 80 Go → impossible en RAM, repenser l'algo."},
+
+{t:"numpy",d:"moyen",q:"Après t = M.T, t.flags['C_CONTIGUOUS'] vaut généralement :",o:["True","False — la transposée est une view non contiguë en C ; np.ascontiguousarray(t) si nécessaire","Toujours True après .copy() seulement","La notion n'existe pas"],a:1,
+e:"La transposée inverse les strides : la mémoire n'est plus parcourue dans l'ordre C. Certaines libs (BLAS, Cython) exigent du contigu — d'où ascontiguousarray (qui copie si besoin)."},
+
+{t:"numpy",d:"facile",q:"Sommer une matrice 3D sur ses deux premiers axes :",o:["a.sum(axis=0).sum(axis=0) uniquement","a.sum(axis=(0, 1)) — axis accepte un tuple","a.sum(axis=[0, 1]) est interdit","Impossible en un appel"],a:1,
+e:"Les réductions NumPy acceptent un tuple d'axes : plus lisible et évite les erreurs d'enchaînement (le deuxième axis=0 du chaînage ne désigne plus le même axe !)."},
+
+{t:"numpy",d:"moyen",q:"Régression linéaire surdéterminée (plus d'observations que de paramètres) en NumPy :",o:["np.linalg.solve(X, y)","np.linalg.lstsq(X, y, rcond=None) — moindres carrés","np.linalg.inv(X) @ y","np.dot(X, y)"],a:1,
+e:"solve exige une matrice carrée. lstsq résout min ||Xβ − y||² via SVD, gère le mal-conditionnement. C'est l'outil pour une régression sans sklearn."},
+
+{t:"numpy",d:"moyen",q:"Pour les valeurs propres d'une matrice de covariance (symétrique réelle), préférer :",o:["np.linalg.eig","np.linalg.eigh — exploite la symétrie : plus rapide, valeurs propres réelles et triées","np.linalg.svd toujours","np.linalg.det"],a:1,
+e:"eigh est dédié aux matrices symétriques/hermitiennes : pas de partie imaginaire parasite (1e-17j avec eig), tri croissant garanti. Standard pour PCA et nettoyage de matrices de corrélation."},
+
+{t:"numpy",d:"piege",q:"Tester si une matrice est numériquement singulière :",o:["np.linalg.det(A) == 0","Regarder np.linalg.cond(A) ou matrix_rank — le déterminant dépend de l'ÉCHELLE et peut être minuscule pour une matrice parfaitement inversible","det(A) < 1e-10","trace(A) == 0"],a:1,
+e:"det(0.1 × I₁₀₀) = 1e-100 alors que la matrice est triviale à inverser. Le déterminant n'est pas un indicateur de conditionnement ; cond(A) l'est."},
+
+{t:"numpy",d:"moyen",q:"Construire toutes les fenêtres glissantes de taille w sans copie :",o:["Une boucle de slices","np.lib.stride_tricks.sliding_window_view(a, w)","np.rolling(a, w)","np.split(a, w)"],a:1,
+e:"sliding_window_view crée une view (n−w+1, w) en O(1) mémoire via les strides. Parfait pour vectoriser des stats glissantes hors pandas. (Ne pas ÉCRIRE dedans : les fenêtres partagent la mémoire.)"},
+
+{t:"numpy",d:"facile",q:"np.bincount(np.array([0, 1, 1, 3])) retourne :",o:["[1, 2, 1]","[1, 2, 0, 1] — l'effectif de chaque entier de 0 au max","[0, 1, 1, 3]","Erreur"],a:1,
+e:"bincount compte les occurrences de chaque entier ≥ 0 (y compris les absents → 0). Très rapide pour des histogrammes d'entiers ou des agrégations par bucket (avec weights=)."},
+
+{t:"numpy",d:"moyen",q:"np.meshgrid(x, y) par défaut (indexing='xy') retourne des grilles de shape :",o:["(len(x), len(y))","(len(y), len(x)) — convention cartésienne, lignes = y","Toujours carrées","(len(x),) et (len(y),)"],a:1,
+e:"En 'xy', la première dimension est y (convention image/plot). Pour la convention matricielle (i, j) : indexing='ij'. Source d'inversions d'axes dans les surfaces de vol."},
+
+{t:"numpy",d:"moyen",q:"np.apply_along_axis(f, 1, M) est :",o:["Vectorisé en C","Une boucle Python sur les lignes — même coût qu'une boucle for","Parallélisé","Déprécié"],a:1,
+e:"Comme np.vectorize : pure commodité d'écriture. Si f est exprimable en opérations NumPy sur l'axe, le faire directement est 10-100x plus rapide."},
+
+{t:"numpy",d:"piege",q:"np.array([np.nan]).astype(np.int64) donne :",o:["[0]","Une valeur indéterminée (souvent -9223372036854775808) SANS erreur","Erreur ValueError","[nan]"],a:1,
+e:"Convertir nan en entier est un comportement indéfini : NumPy produit silencieusement une valeur poubelle (INT_MIN en pratique). Toujours traiter les nan AVANT un cast entier. (int(float('nan')) en Python pur, lui, lève une erreur.)"},
+
+{t:"numpy",d:"facile",q:"np.isfinite(x) vaut False pour :",o:["Seulement nan","nan ET ±inf","Seulement inf","Les nombres négatifs"],a:1,
+e:"isfinite exclut nan et inf d'un coup — le bon filtre avant une régression ou une optimisation. isnan ne capture pas les inf."},
+
+{t:"numpy",d:"moyen",q:"np.busday_count('2026-06-01', '2026-06-30') compte :",o:["Tous les jours calendaires","Les jours OUVRÉS (lun-ven) entre les deux dates, borne de fin exclue","Les week-ends","Les jours fériés"],a:1,
+e:"busday_count travaille en jours ouvrés (week-ends exclus, holidays= pour les fériés). Utile pour les fractions d'année en day count ou les calendriers de fixing."},
+
+{t:"numpy",d:"piege",q:"Jusqu'à quel entier un float64 représente-t-il TOUS les entiers exactement ?",o:["2³¹","2⁵³ (~9·10¹⁵) — au-delà, des entiers sont sautés","2⁶⁴","10¹⁰"],a:1,
+e:"Mantisse de 53 bits → tout entier ≤ 2⁵³ est exact ; ensuite l'espacement dépasse 1 (2⁵³ + 1 n'existe pas en float64). Pertinent pour les IDs numériques lus comme floats (pandas !) qui se corrompent silencieusement."},
+
+{t:"numpy",d:"moyen",q:"La règle de broadcasting aligne les shapes :",o:["Par la gauche","Par la DROITE — les dimensions manquantes à gauche sont supposées de taille 1","Par le centre","Sur la plus grande dimension"],a:1,
+e:"(5,4) vs (4,) : alignées à droite, 4==4 puis 5 vs (rien=1) → OK, résultat (5,4). C'est pourquoi (5,4) vs (5,) ÉCHOUE : 4 vs 5 à droite. Règle à savoir réciter en entretien."},
+
+{t:"numpy",d:"piege",q:"M est (5, 4) et v est (5,). M + v :",o:["Broadcast en colonnes","ValueError — il faut v[:, None] pour broadcaster sur les lignes","Broadcast en lignes","M + v.T fonctionne"],a:1,
+e:"Aligné à droite : 4 vs 5 → incompatible. v[:, None] donne (5,1) qui broadcast en (5,4). Noter que v.T sur du 1D ne fait RIEN (la transposée d'un vecteur 1D est lui-même)."},
+
+{t:"numpy",d:"moyen",q:"Sur de très gros arrays, préférer a += b à a = a + b parce que :",o:["C'est équivalent","+= écrit dans le buffer existant : pas d'allocation d'un tableau temporaire","+= est vectorisé, pas +","a + b est déprécié"],a:1,
+e:"a + b alloue un nouveau tableau de la taille de a. Sur des Go de données, les opérations en place (+=, *=, out=) divisent la pression mémoire. Attention en revanche aux contraintes de dtype (cf. int += float)."},
+
+{t:"numpy",d:"moyen",q:"np.where(cond) avec UN seul argument retourne :",o:["Un masque booléen","Un tuple d'arrays d'INDICES où cond est vraie (équivalent de np.nonzero)","Les valeurs filtrées","Erreur : 3 arguments requis"],a:1,
+e:"Forme à un argument = nonzero : retourne un tuple (un array d'indices par dimension). Pour du 1D, np.flatnonzero(cond) est plus direct."},
+
+{t:"numpy",d:"piege",q:"M est (3, 4). Quelle est la shape de M[M > 0] ?",o:["(3, 4) avec des nan","1D : (k,) où k = nombre de True — l'indexation booléenne APLATIT","(3, k)","Une matrice masquée"],a:1,
+e:"L'indexation booléenne sur du 2D retourne toujours un vecteur 1D des éléments sélectionnés. Pour garder la structure : np.where(M > 0, M, np.nan) ou les masked arrays."},
+
+{t:"numpy",d:"facile",q:"M est (3, 4). M[0] = 5 :",o:["Erreur de shape","Remplit toute la première ligne avec 5 (broadcast du scalaire)","Remplit la première colonne","Remplace la ligne par un scalaire"],a:1,
+e:"Le scalaire est broadcasté sur la ligne (4,). De même M[:, 0] = 5 remplit la colonne. L'assignation broadcast suit les mêmes règles que les opérations."},
+
+{t:"numpy",d:"piege",q:"np.diag a un double comportement :",o:["Non, il extrait toujours la diagonale","Sur un VECTEUR il construit une matrice diagonale ; sur une MATRICE il extrait la diagonale","Sur une matrice il construit une plus grande matrice","Il est déprécié"],a:1,
+e:"np.diag([1,2,3]) → matrice 3×3 ; np.diag(M) → vecteur diagonal. Le même nom pour deux opérations inverses : vérifier la dimension de l'entrée. np.diagflat force la construction."},
+
+{t:"numpy",d:"facile",q:"np.linalg.norm(M) sans argument sur une matrice calcule :",o:["La norme infinie","La norme de Frobenius (racine de la somme des carrés)","La norme spectrale","Le max des valeurs absolues"],a:1,
+e:"Défaut : Frobenius pour les matrices, norme 2 pour les vecteurs. La norme spectrale (plus grande valeur singulière) c'est ord=2 sur une MATRICE — les deux sont souvent confondues."},
+
+{t:"numpy",d:"moyen",q:"Valeur d'un portefeuille partant de 1 avec des rendements simples r (array) :",o:["1 + r.sum()","(1 + r).cumprod() — les rendements simples se COMPOSENT, ils ne s'additionnent pas","r.cumsum()","np.exp(r.sum())"],a:1,
+e:"V_t = Π(1+r_i). r.sum() n'est qu'une approximation au premier ordre (correcte pour les LOG-rendements). Sur longues périodes ou r volatils, l'écart est majeur. (np.exp(r.sum()) serait juste si r était en log.)"},
+
+{t:"numpy",d:"piege",q:"np.array([[1, 2], [3]]) :",o:["Crée un array 2D avec padding","Lève une ValueError (shape irrégulière) — il faudrait dtype=object explicitement","Crée un array de listes automatiquement","Aplatit en [1, 2, 3]"],a:1,
+e:"Depuis NumPy 1.24, les séquences irrégulières ne créent plus silencieusement un array d'objets : erreur explicite. Les arrays object sont de toute façon un anti-pattern (aucune vectorisation réelle)."},
+
+{t:"numpy",d:"facile",q:"a.astype(np.float64) quand a est déjà en float64 :",o:["Retourne a lui-même","Retourne une COPIE par défaut (copy=True)","Retourne une view","Erreur"],a:1,
+e:"astype copie toujours par défaut, même sans conversion (copy=False permet d'éviter la copie si le dtype correspond déjà). À savoir pour la gestion mémoire."},
+
+{t:"numpy",d:"moyen",q:"if a == b: où a et b sont des arrays :",o:["Compare les contenus","ValueError : a == b est un ARRAY de booléens, ambigu dans un if — utiliser np.array_equal ou .all()","Compare les identités","Toujours False"],a:1,
+e:"== est élément par élément ; un array dans un contexte booléen lève l'erreur 'truth value is ambiguous'. (a == b).all() pour l'égalité totale, np.array_equal pour gérer aussi les shapes."},
+
+{t:"numpy",d:"moyen",q:"Trier les lignes d'un tableau de prix selon un vecteur de timestamps t :",o:["np.sort(prices)","prices[np.argsort(t)] — argsort d'une clé pour réordonner une autre structure","prices.sort(key=t)","zip + sorted obligatoire"],a:1,
+e:"L'idiome NumPy du tri par clé : argsort sur la clé, indexation fancy sur les données. np.sort trierait les valeurs de prix elles-mêmes, ce qui n'a pas de sens ici."},
+
+{t:"numpy",d:"moyen",q:"np.percentile(a, 95) si a contient un nan :",o:["Ignore le nan","Retourne nan — utiliser np.nanpercentile","Erreur","Place le nan dans la dernière classe"],a:1,
+e:"Comme toutes les stats NumPy, percentile propage les nan. La famille nan* (nanpercentile, nanstd, nanmedian...) les ignore. À auditer en calcul de VaR sur données réelles."},
+
+{t:"numpy",d:"facile",q:"a.reshape(3, 4) remplit la nouvelle shape :",o:["Colonne par colonne","Ligne par ligne (ordre C, row-major) par défaut","Aléatoirement","Selon le cache CPU"],a:1,
+e:"Ordre C par défaut : le dernier indice varie le plus vite. order='F' pour du column-major (style Fortran/MATLAB/R). Confondre les deux mélange les données sans erreur."},
+
+{t:"numpy",d:"moyen",q:"np.pad(a, 2) par défaut ajoute :",o:["Des copies des bords","Des ZÉROS (mode='constant', constant_values=0) de chaque côté","Des nan","Une réflexion du signal"],a:1,
+e:"Défaut : padding constant à 0. mode='edge' répète les bords, 'reflect' réfléchit — important pour les effets de bord des convolutions / moyennes mobiles."},
+
+{t:"numpy",d:"facile",q:"np.sign(0.0) vaut :",o:["1","0","-1","nan"],a:1,
+e:"sign retourne -1, 0 ou 1. Le 0 → 0 surprend dans les stratégies de position (signe d'un signal nul = position nulle, pas longue)."},
+
+{t:"numpy",d:"moyen",q:"np.flatnonzero(a > 3) retourne :",o:["Un masque booléen","Les INDICES (1D) où la condition est vraie","Les valeurs > 3","Le nombre d'éléments > 3"],a:1,
+e:"Équivalent de np.nonzero(a.ravel())[0] : pratique pour récupérer directement des positions exploitables (premiers/derniers franchissements de seuil, etc.)."},
+
+{t:"numpy",d:"facile",q:"Mémoire d'un array float32 de 10⁶ éléments :",o:["8 Mo","4 Mo (4 octets par élément)","1 Mo","16 Mo"],a:1,
+e:"float32 = 4 octets. A vérifier avec a.nbytes (= a.size × a.itemsize). Passer en float32 divise la mémoire par 2 au prix de ~7 chiffres significatifs."},
+
+{t:"numpy",d:"moyen",q:"Transformer temporairement les warnings de division en exceptions :",o:["try/except autour du calcul","with np.errstate(divide='raise', invalid='raise'): — contexte local","np.seterr est le seul moyen (global)","Impossible"],a:1,
+e:"np.errstate est un context manager qui scope le comportement (raise/warn/ignore) aux opérations du bloc. Idéal pour débusquer l'origine exacte d'un inf/nan dans un pipeline."}
+);
+
+// ============ PANDAS AVANCÉ (+70) ============
+BANK.push(
+{t:"pandas",d:"moyen",q:"df.groupby(['ticker', 'date']).mean() retourne un DataFrame avec :",o:["Deux colonnes ticker et date","Un MultiIndex (ticker, date) — as_index=False pour garder des colonnes plates","Un index simple concaténé","Erreur"],a:1,
+e:"Plusieurs clés de groupby → MultiIndex. as_index=False (ou .reset_index()) redonne des colonnes ordinaires, souvent plus simple pour merger ensuite."},
+
+{t:"pandas",d:"piege",q:"Différence entre groupby('k').size() et groupby('k').count() ?",o:["Synonymes","size compte TOUTES les lignes par groupe ; count compte les valeurs NON-NaN, colonne par colonne","count inclut les NaN","size est par colonne"],a:1,
+e:"size → une Series (effectif brut). count → un DataFrame (non-NaN par colonne). Si les deux divergent, c'est qu'il y a des NaN — bon outil d'audit."},
+
+{t:"pandas",d:"facile",q:"Compter le nombre de tickers distincts par date :",o:["df.groupby('date')['ticker'].count()","df.groupby('date')['ticker'].nunique()","df['ticker'].unique()","len(df.groupby('date'))"],a:1,
+e:"nunique compte les valeurs DISTINCTES (count compterait les lignes non-NaN, doublons inclus)."},
+
+{t:"pandas",d:"moyen",q:"groupby('k').sum() : dans quel ordre apparaissent les groupes ?",o:["Ordre d'apparition","Clés TRIÉES (sort=True par défaut) — sort=False pour l'ordre d'apparition (et un peu de perf)","Ordre aléatoire","Ordre inverse"],a:1,
+e:"groupby trie les clés par défaut. sort=False préserve l'ordre d'apparition et évite le coût du tri — utile sur de grosses données."},
+
+{t:"pandas",d:"moyen",q:"Agrégation nommée : df.groupby('k').agg(vol=('ret', 'std'), n=('ret', 'size')) produit :",o:["Une erreur de syntaxe","Des colonnes plates 'vol' et 'n' — la syntaxe recommandée pour nommer les sorties","Un MultiIndex de colonnes","Deux DataFrames"],a:1,
+e:"La named aggregation (mot-clé=(colonne, fonction)) évite les colonnes MultiIndex illisibles de agg({'ret': ['std', 'size']})."},
+
+{t:"pandas",d:"facile",q:"df.groupby('ticker').head(2) retourne :",o:["Les 2 premiers groupes","Les 2 premières lignes de CHAQUE groupe, dans l'ordre d'origine du DataFrame","Les 2 plus grandes valeurs par groupe","Un MultiIndex"],a:1,
+e:"head/tail sur groupby filtrent par groupe en préservant l'ordre et l'index d'origine. Pour les plus grandes valeurs : sort_values d'abord, ou nlargest par groupe."},
+
+{t:"pandas",d:"moyen",q:"s.rolling(20).std() utilise ddof = :",o:["0 (comme np.std)","1 (sans biais, comme pandas partout)","Dépend de la fenêtre","ddof n'existe pas sur rolling"],a:1,
+e:"Tout pandas (y compris rolling/ewm) est en ddof=1 par défaut, NumPy en ddof=0. Une vol glissante recodée en NumPy ne matchera pas pandas sans aligner ddof."},
+
+{t:"pandas",d:"moyen",q:"s.ewm(span=20).mean() : la relation entre span et alpha est :",o:["alpha = 1/span","alpha = 2/(span+1) — span≈20 imite une moyenne mobile à 20 périodes","alpha = span/2","Aucun lien"],a:1,
+e:"Convention 'span' : α = 2/(span+1). On peut aussi paramétrer par halflife (demi-vie) ou α direct. Connaître la conversion évite les EMA mal calibrées (RiskMetrics : λ=0.94 ⇔ α=0.06)."},
+
+{t:"pandas",d:"facile",q:"s.expanding().mean() calcule :",o:["Une moyenne mobile fixe","La moyenne CUMULÉE depuis le début jusqu'à chaque point","La moyenne du futur","La moyenne par blocs"],a:1,
+e:"expanding = fenêtre qui grandit (tout l'historique disponible à chaque date). Utile pour des stats 'depuis l'origine' sans look-ahead."},
+
+{t:"pandas",d:"moyen",q:"s.rolling('30D').mean() (fenêtre temporelle) exige :",o:["Rien de spécial","Un index datetime TRIÉ — la fenêtre est définie en temps, pas en nombre de points","Exactement une valeur par jour","min_periods=30"],a:1,
+e:"Les fenêtres temporelles ('30D', '4h') s'adaptent aux trous de données (nombre de points variable) mais exigent un index datetime monotone. Très utile en données irrégulières (ticks)."},
+
+{t:"pandas",d:"piege",q:"s.shift(1, freq='D') par rapport à s.shift(1) :",o:["Identiques","shift(freq='D') décale l'INDEX d'un jour (valeurs intactes) ; shift(1) décale les VALEURS d'une position","freq décale les valeurs","freq supprime les week-ends"],a:1,
+e:"Avec freq, aucune valeur n'est perdue ni NaN créé : c'est l'horodatage qui bouge. Sans freq, c'est un décalage positionnel avec NaN en tête. Confusion fréquente en construction de lags."},
+
+{t:"pandas",d:"moyen",q:"Différence entre df.asfreq('D') et df.resample('D').mean() ?",o:["Aucune","asfreq SÉLECTIONNE les points existants sur la nouvelle grille (NaN sinon) ; resample AGRÈGE les points de chaque intervalle","asfreq agrège","resample sélectionne"],a:1,
+e:"asfreq = reindexation sur grille régulière. resample = groupby temporel + agrégation. Pour du downsampling de prix : resample('D').last() ; asfreq prendrait la valeur pile à minuit ou NaN."},
+
+{t:"pandas",d:"moyen",q:"df.resample('W').last() découpe les semaines se terminant :",o:["Le lundi","Le DIMANCHE par défaut ('W' = 'W-SUN') — 'W-FRI' pour des semaines boursières","Le vendredi","Le premier jour observé"],a:1,
+e:"L'ancre par défaut de 'W' est le dimanche. Pour des données de marché, 'W-FRI' aligne la fin de semaine sur le dernier jour de bourse — sinon le point hebdo peut tomber un jour sans données."},
+
+{t:"pandas",d:"facile",q:"df.between_time('09:30', '16:00') :",o:["Filtre des dates","Filtre les lignes dont l'HEURE de l'index est dans la plage (exige un DatetimeIndex)","Filtre sur une colonne time","Interpole entre deux heures"],a:1,
+e:"Filtre intraday par heure de la journée, toutes dates confondues — l'outil pour isoler les heures de cotation."},
+
+{t:"pandas",d:"piege",q:"Une série a un index datetime NAÏF en heure de Paris. Pour la passer en UTC :",o:["s.tz_convert('UTC') directement","D'abord s.tz_localize('Europe/Paris'), PUIS .tz_convert('UTC')","s.tz_localize('UTC') directement","Les deux reviennent au même"],a:1,
+e:"tz_localize DÉCLARE le fuseau d'un index naïf (sans changer les horloges) ; tz_convert TRADUIT entre fuseaux (exige un index aware). tz_localize('UTC') sur des heures de Paris les étiquetterait UTC à tort — données décalées de 1-2h."},
+
+{t:"pandas",d:"moyen",q:"Comparer un Timestamp naïf et un Timestamp avec timezone :",o:["Compare les horloges","TypeError : naive et aware ne sont pas comparables","Convertit automatiquement en UTC","Retourne NaT"],a:1,
+e:"Pandas (comme datetime) refuse de comparer naïf et aware. Symptôme typique d'un pipeline qui mélange des sources tz-aware (API) et naïves (CSV). Uniformiser dès l'ingestion."},
+
+{t:"pandas",d:"facile",q:"pd.to_datetime(s, errors='coerce') transforme les dates invalides en :",o:["0","NaT (le NaN des datetimes)","La date du jour","Lève quand même une erreur"],a:1,
+e:"errors='coerce' → NaT silencieux (à compter ensuite avec isna() pour auditer). errors='raise' est le défaut. Penser aussi à format= pour la perf et éviter les ambiguïtés jour/mois."},
+
+{t:"pandas",d:"facile",q:"pd.date_range('2026-06-01', periods=5, freq='B') génère :",o:["5 jours calendaires","5 jours OUVRÉS (lundi-vendredi)","5 mois","5 week-ends"],a:1,
+e:"freq='B' = business days. Ne connaît PAS les jours fériés — pour ça, CustomBusinessDay avec un calendrier de holidays."},
+
+{t:"pandas",d:"moyen",q:"df.loc['2025-03'] sur un DatetimeIndex :",o:["Erreur : label inexistant","Sélectionne TOUT le mois de mars 2025 (partial string indexing)","Sélectionne le 1er mars","Sélectionne l'année 2025"],a:1,
+e:"Le partial string indexing interprète la chaîne comme une période : '2025' → l'année, '2025-03' → le mois. Très pratique, mais dépend d'un index datetime (idéalement trié)."},
+
+{t:"pandas",d:"piege",q:"df.loc['a':'c'] et df.iloc[0:3] diffèrent sur un point clé :",o:["Aucun, mêmes conventions","loc est INCLUSIF des deux côtés ('c' inclus) ; iloc exclut la borne droite (style Python)","iloc est inclusif","loc exclut la gauche"],a:1,
+e:"Exception notable aux conventions Python : le slicing par label inclut la borne de fin. df.loc['2025-01':'2025-06'] inclut juin entier. À connaître absolument."},
+
+{t:"pandas",d:"piege",q:"df.loc['2025-01':'2025-03'] lève une KeyError. Cause classique :",o:["Le slicing par plage exige un index TRIÉ (monotone) — faire sort_index() d'abord","loc ne supporte pas les plages","Il faut iloc","Les dates n'existent pas"],a:0,
+e:"Le slicing par plage de labels sur un index non monotone est ambigu → erreur. df.sort_index() règle le problème (et accélère tous les lookups)."},
+
+{t:"pandas",d:"moyen",q:"Différence entre reset_index() et reindex() ?",o:["Synonymes","reset_index transforme l'index en colonne (et remet 0..n) ; reindex ALIGNE sur une nouvelle liste de labels en introduisant des NaN","reindex renumérote","reset_index aligne sur des labels"],a:1,
+e:"reindex est un outil d'ALIGNEMENT (compléter une grille de dates, ordonner des tickers) ; reset_index un outil de structure. Les confondre crée des DataFrames pleins de NaN."},
+
+{t:"pandas",d:"facile",q:"df.set_index('date') : que devient la colonne date ?",o:["Elle reste aussi en colonne","Elle est retirée des colonnes (drop=True par défaut) et devient l'index","Elle est dupliquée","Elle est supprimée du DataFrame"],a:1,
+e:"drop=True par défaut : la colonne migre vers l'index. drop=False la garde aux deux endroits (rarement souhaitable)."},
+
+{t:"pandas",d:"moyen",q:"Différence entre df['A'] et df[['A']] ?",o:["Aucune","df['A'] retourne une Series ; df[['A']] un DataFrame à une colonne","df[['A']] est plus rapide","df['A'] copie"],a:1,
+e:"La liste de colonnes retourne toujours un DataFrame. Important pour les APIs qui exigent du 2D (sklearn X) ou pour préserver les colonnes après sélection."},
+
+{t:"pandas",d:"facile",q:"Sélectionner uniquement les colonnes numériques :",o:["df[df.dtypes == float]","df.select_dtypes(include='number')","df.numeric()","df.astype(float)"],a:1,
+e:"select_dtypes filtre par type ('number', 'object', 'datetime', 'category'...). Le réflexe avant un .corr() ou une agrégation globale."},
+
+{t:"pandas",d:"piege",q:"Différence entre s.where(cond) et s.mask(cond) ?",o:["Synonymes","where GARDE les valeurs où cond est vraie (NaN ailleurs) ; mask les REMPLACE où cond est vraie","mask garde, where remplace","where filtre les lignes"],a:1,
+e:"Inverses l'une de l'autre : where(cond) ≈ mask(~cond). Et contrairement au filtrage booléen, la taille est préservée (NaN à la place). Confusion classique avec np.where qui a une autre signature."},
+
+{t:"pandas",d:"moyen",q:"Appliquer 3 régimes selon des conditions multiples de façon vectorisée :",o:["Une boucle de if","np.select([cond1, cond2], ['bull', 'bear'], default='flat')","df.apply(f, axis=1)","Trois where imbriqués obligatoires"],a:1,
+e:"np.select évalue les conditions dans l'ordre (la première vraie gagne). Plus lisible que des np.where imbriqués, incomparablement plus rapide qu'apply ligne à ligne."},
+
+{t:"pandas",d:"moyen",q:"df.assign(ret=lambda d: d.px.pct_change()) :",o:["Modifie df en place","Retourne un NOUVEAU DataFrame avec la colonne ajoutée — df d'origine intact (idéal pour chaîner)","Erreur : lambda interdit","Ajoute la colonne aux deux"],a:1,
+e:"assign est fonctionnel : il copie. Permet le style chaîné df.assign(...).query(...).groupby(...) sans effets de bord."},
+
+{t:"pandas",d:"facile",q:"Utiliser une variable Python externe seuil dans df.query :",o:["df.query('px > seuil')","df.query('px > @seuil')","df.query(f'px > seuil')","Impossible"],a:1,
+e:"@ référence l'environnement Python dans l'expression query. Sans @, query cherche une COLONNE nommée seuil."},
+
+{t:"pandas",d:"piege",q:"Vérifier que deux DataFrames sont identiques, NaN compris :",o:["(df1 == df2).all().all()","df1.equals(df2) — car NaN == NaN vaut False et fausse la comparaison élément par élément","df1 is df2","len(df1) == len(df2)"],a:1,
+e:"== retourne False sur chaque paire de NaN : deux DataFrames identiques avec NaN échouent au test A. equals traite les NaN comme égaux et vérifie aussi les dtypes."},
+
+{t:"pandas",d:"moyen",q:"s1.combine_first(s2) :",o:["Concatène s1 et s2","Prend s1, et comble ses NaN avec les valeurs de s2 (alignées sur l'index)","Moyenne des deux","Garde s2 en priorité"],a:1,
+e:"Patch hiérarchique : source primaire complétée par une source secondaire. Idéal pour fusionner deux fournisseurs de données avec trous."},
+
+{t:"pandas",d:"moyen",q:"df1.join(df2) sans argument joint sur :",o:["Les colonnes communes","L'INDEX (left join par défaut) — merge, lui, joint sur les colonnes communes","La première colonne","La position"],a:1,
+e:"join = jointure d'index (pratique après set_index sur les deux). merge sans on= prend l'intersection des noms de colonnes — comportement implicite à éviter, toujours expliciter on=."},
+
+{t:"pandas",d:"moyen",q:"df1.merge(df2, on='k', how='outer', indicator=True) ajoute :",o:["Le nombre de matchs","Une colonne _merge ('left_only' / 'right_only' / 'both') — audit de la jointure","Un index de provenance","Rien"],a:1,
+e:"indicator=True est LE réflexe de contrôle qualité d'un merge : value_counts() sur _merge montre immédiatement les clés orphelines."},
+
+{t:"pandas",d:"facile",q:"Lors d'un merge, les colonnes homonymes hors clés reçoivent :",o:["Une erreur","Les suffixes '_x' et '_y' par défaut (paramètre suffixes)","Un écrasement silencieux","Un préfixe df1_/df2_"],a:1,
+e:"suffixes=('_x', '_y') par défaut — illisible en aval. Bonne pratique : suffixes=('_trade', '_quote') explicites, ou renommer avant."},
+
+{t:"pandas",d:"moyen",q:"df.explode('fills') où fills contient des listes :",o:["Erreur","Crée UNE LIGNE PAR ÉLÉMENT de chaque liste (l'index est répété)","Concatène les listes","Crée des colonnes"],a:1,
+e:"explode dénormalise une colonne de listes (exécutions d'un ordre, composants d'un indice). L'index dupliqué qui en résulte est souvent à reset."},
+
+{t:"pandas",d:"moyen",q:"Passer un DataFrame large (une colonne par ticker) en format long :",o:["df.pivot()","df.melt(id_vars='date', var_name='ticker', value_name='px')","df.explode()","df.stack() est impossible"],a:1,
+e:"melt = wide → long (pivot/pivot_table font l'inverse). Le format long est celui attendu par groupby, seaborn, et la plupart des modèles de panel. (df.stack() est une alternative basée sur l'index.)"},
+
+{t:"pandas",d:"moyen",q:"Différence entre pd.cut et pd.qcut ?",o:["Aucune","cut découpe en intervalles de LARGEUR donnée ; qcut en QUANTILES (effectifs ~égaux)","qcut découpe en largeurs égales","cut trie les données"],a:1,
+e:"Pour des buckets de signaux : qcut(signal, 10) donne des déciles équipeuplés (standard pour les portefeuilles décile) ; cut donnerait des classes de largeur fixe aux effectifs très inégaux."},
+
+{t:"pandas",d:"moyen",q:"df.groupby('date')['signal'].rank(pct=True) produit :",o:["Le rang brut","Le rang PERCENTILE (0-1] de chaque titre au sein de sa date — normalisation cross-sectionnelle classique","Un tri","Le z-score"],a:1,
+e:"rank(pct=True) par date est la transformation de base des signaux cross-sectionnels : robuste aux outliers, comparable entre dates."},
+
+{t:"pandas",d:"facile",q:"Winsoriser une série aux bornes [q1, q99] :",o:["s.clip(s.quantile(.01), s.quantile(.99))","s.cut(1, 99)","s.dropna()","s.round(2)"],a:0,
+e:"clip tronque aux bornes données — la winsorisation standard avant une régression sensible aux outliers."},
+
+{t:"pandas",d:"moyen",q:"Obtenir les 10 plus grandes valeurs : df.nlargest(10, 'vol') vs sort_values + head ?",o:["Identiques en tout point","nlargest évite le tri complet — plus efficace sur de grosses données (sélection partielle)","sort_values est plus rapide","nlargest trie tout aussi"],a:1,
+e:"nlargest/nsmallest font une sélection partielle (comme argpartition). Sur des millions de lignes, l'écart est réel. Égalité de résultat (au tie-breaking près : keep=)."},
+
+{t:"pandas",d:"facile",q:"Mélanger les lignes d'un DataFrame de façon reproductible :",o:["df.shuffle(seed=0)","df.sample(frac=1, random_state=0)","np.random.shuffle(df)","df.sort_values(random=True)"],a:1,
+e:"sample(frac=1) tire 100% des lignes sans remise = permutation. random_state fixe la graine. (.reset_index(drop=True) ensuite si besoin.)"},
+
+{t:"pandas",d:"piege",q:"df.memory_usage() sous-estime largement les colonnes object parce que :",o:["C'est un bug","Sans deep=True, il ne compte que les POINTEURS (8 octets), pas les chaînes pointées","Les objets sont compressés","Il ignore les colonnes object"],a:1,
+e:"memory_usage(deep=True) inspecte le contenu réel des objets Python — souvent 10-50x le chiffre naïf sur des colonnes de chaînes. Argument de plus pour category ou pyarrow strings."},
+
+{t:"pandas",d:"moyen",q:"df.to_numpy() sur un DataFrame mélangeant float et str retourne un array de dtype :",o:["float64","object — le dtype commun le plus général (adieu la vectorisation)","str","Erreur"],a:1,
+e:"Le passage en array unique force un dtype commun : avec du texte → object. Extraire d'abord les colonnes numériques (select_dtypes) avant to_numpy."},
+
+{t:"pandas",d:"moyen",q:"Pour itérer (quand c'est inévitable), itertuples vs iterrows :",o:["iterrows plus rapide","itertuples : nettement plus rapide et préserve mieux les types (namedtuples vs Series object)","Identiques","itertuples ne donne pas l'index"],a:1,
+e:"iterrows construit une Series par ligne (lent, dtype commun). itertuples produit des namedtuples légers. Mais le vrai réflexe reste : vectoriser."},
+
+{t:"pandas",d:"piege",q:"s.str.contains('A.B') matche 'AXB'. Pourquoi ?",o:["Bug","regex=True par défaut : '.' est un joker — échapper ('A\\.B') ou passer regex=False","contains ignore la casse","'.' matche seulement les lettres"],a:1,
+e:"contains interprète le motif comme une REGEX par défaut. Pour une recherche littérale de sous-chaîne avec des caractères spéciaux ($, ., |) : regex=False."},
+
+{t:"pandas",d:"facile",q:"Recoder des valeurs : s.replace({'BUY': 1, 'SELL': -1}) :",o:["Erreur","Remplace selon le dictionnaire (les valeurs absentes du dict restent inchangées)","Les absentes deviennent NaN","Remplace seulement la première occurrence"],a:1,
+e:"replace ne touche que les valeurs mappées. Contraste avec s.map(dict) qui met NaN pour toute valeur HORS du dictionnaire — différence cruciale."},
+
+{t:"pandas",d:"moyen",q:"df.drop_duplicates(subset=['ticker', 'date']) :",o:["Déduplique sur toutes les colonnes","Déduplique sur le COUPLE (ticker, date) seulement, garde la première occurrence","Supprime les colonnes ticker et date","Trie puis déduplique"],a:1,
+e:"subset restreint la définition du doublon aux colonnes données ; keep='last' pour garder la dernière version (utile avec des données révisées)."},
+
+{t:"pandas",d:"facile",q:"s.value_counts(normalize=True) retourne :",o:["Les effectifs","Les FRÉQUENCES relatives (somme = 1)","Les valeurs normalisées (z-score)","Les rangs"],a:1,
+e:"normalize=True divise par le total — distribution empirique directe d'une variable catégorielle."},
+
+{t:"pandas",d:"moyen",q:"pd.crosstab(df.secteur, df.signal) produit :",o:["Une jointure","Un tableau de CONTINGENCE (effectifs croisés) — normalize= pour des pourcentages","Une corrélation","Un pivot des valeurs"],a:1,
+e:"crosstab compte les co-occurrences de deux variables catégorielles. Avec values= et aggfunc=, il devient un pivot_table généraliste."},
+
+{t:"pandas",d:"moyen",q:"Pourquoi inplace=True est déconseillé ?",o:["Il est plus lent par nature","Aucun gain mémoire réel dans la plupart des cas, casse le chaînage, et complique le raisonnement (et il disparaît progressivement de l'API)","Il copie deux fois","Il est déjà supprimé partout"],a:1,
+e:"inplace ne fait souvent qu'une copie interne suivie d'un remplacement. La forme df = df.method() est explicite, chaînable, et alignée avec Copy-on-Write (pandas 3)."},
+
+{t:"pandas",d:"moyen",q:"Lire/écrire UNE cellule des millions de fois dans une boucle, l'accès le plus rapide :",o:["df.loc[i, 'col']","df.at[i, 'col'] (label) / df.iat[i, j] (position) — accès scalaire optimisé","df['col'][i]","df.iloc[i]['col']"],a:1,
+e:"at/iat court-circuitent la machinerie d'alignement de loc/iloc pour un scalaire — plusieurs fois plus rapides. (df.iloc[i]['col'] est en plus du chained indexing.)"},
+
+{t:"pandas",d:"piege",q:"df a un index [0..9]. s a un index [5..14]. Que fait df['new'] = s ?",o:["Assigne positionnellement les 10 valeurs","ALIGNE SUR L'INDEX : les labels 0-4 reçoivent NaN, seuls 5-9 sont remplis","Erreur de longueur","Réindexe s automatiquement de 0 à 9"],a:1,
+e:"L'assignation d'une Series s'aligne TOUJOURS sur l'index — moitié de colonne NaN sans aucune erreur. Pour une assignation positionnelle : df['new'] = s.to_numpy() (longueurs égales requises)."},
+
+{t:"pandas",d:"moyen",q:"df['new'] = mon_array_numpy exige :",o:["Un index sur l'array","La MÊME LONGUEUR que df (assignation positionnelle, pas d'alignement)","Un dtype identique","Rien"],a:1,
+e:"Un ndarray n'a pas d'index : l'assignation est positionnelle et la longueur doit matcher exactement, sinon ValueError. C'est le moyen de contourner l'alignement d'index."},
+
+{t:"pandas",d:"moyen",q:"s.interpolate(limit=3) :",o:["Interpole tout","Interpole linéairement mais comble au maximum 3 NaN CONSÉCUTIFS","Garde 3 décimales","Interpole les 3 premières valeurs"],a:1,
+e:"limit borne la longueur des trous comblés — garde-fou essentiel : interpoler un trou de 6 mois de prix n'a aucun sens économique. limit_area='inside' évite aussi l'extrapolation aux bords."},
+
+{t:"pandas",d:"facile",q:"Remplir des NaN différemment par colonne :",o:["Impossible en un appel","df.fillna({'px': method_ffill_avant, 'vol': 0}) — un dictionnaire colonne → valeur","fillna(0) partout obligatoirement","Une boucle sur les colonnes"],a:1,
+e:"fillna accepte un dict {colonne: valeur}. (Pour mixer valeur et ffill, enchaîner : df['px'] = df['px'].ffill() puis fillna sur le reste.)"},
+
+{t:"pandas",d:"facile",q:"df.describe() affiche par défaut les percentiles :",o:["10/50/90","25/50/75 (paramétrable via percentiles=)","5/95","1/99"],a:1,
+e:"Quartiles par défaut. percentiles=[.01, .05, .5, .95, .99] donne une vue queue de distribution — plus pertinent pour des rendements."},
+
+{t:"pandas",d:"moyen",q:"df.corr(method='spearman') par rapport à 'pearson' :",o:["Identique sur données réelles","Corrélation des RANGS : capte les liens monotones non linéaires, robuste aux outliers","Plus rapide","Ne gère pas les NaN"],a:1,
+e:"Pearson mesure le lien LINÉAIRE ; Spearman le lien monotone (corrélation des rangs). Sur des rendements à queues épaisses, Spearman est souvent plus stable. df.corr ignore les paires NaN par défaut."},
+
+{t:"pandas",d:"piege",q:"s.pct_change() quand s contient des NaN au milieu :",o:["Propage simplement les NaN","Historiquement, il FFILL d'abord (fill_method) : un rendement peut enjamber le trou — passer fill_method=None pour un comportement honnête","Lève une erreur","Ignore les NaN"],a:1,
+e:"Le défaut historique (ffill implicite) fabrique des rendements artificiels par-dessus les trous ; il est déprécié. Expliciter fill_method=None et traiter les trous consciemment."},
+
+{t:"pandas",d:"facile",q:"s.autocorr(lag=1) calcule :",o:["La variance","La corrélation de la série avec ELLE-MÊME décalée d'un pas","La corrélation avec l'index","La covariance"],a:1,
+e:"Autocorrélation d'ordre 1 = corr(s_t, s_{t-1}). Quasi nulle sur des rendements, élevée sur des prix ou des vols — premier diagnostic de stationnarité."},
+
+{t:"pandas",d:"piege",q:"Sur un panel (plusieurs tickers empilés, trié par ticker puis date), df['px'].shift(1) :",o:["Décale correctement par ticker","FUIT entre tickers : la 1ère ligne d'un ticker reçoit le dernier prix du ticker précédent — utiliser df.groupby('ticker')['px'].shift(1)","Lève une erreur","Décale par date"],a:1,
+e:"shift est aveugle aux groupes : il décale tout le bloc. En panel, tout lag/diff/pct_change DOIT passer par groupby. Bug silencieux qui pollue rendements et features de ML."},
+
+{t:"pandas",d:"moyen",q:"df.unstack() sur un MultiIndex (ticker, date) :",o:["Aplatit en colonnes uniques","Déplace le DERNIER niveau d'index (date) vers les colonnes → format large","Supprime un niveau","Trie l'index"],a:1,
+e:"unstack pivote un niveau d'index en colonnes (level= pour choisir lequel) ; stack fait l'inverse. Le pont standard entre format long (panel) et format large (matrice dates × tickers)."},
+
+{t:"pandas",d:"moyen",q:"Extraire toutes les lignes du ticker 'AAPL' d'un MultiIndex (date, ticker) :",o:["df['AAPL']","df.xs('AAPL', level='ticker') — coupe transversale sur un niveau","df.loc['AAPL'] toujours","df.filter('AAPL')"],a:1,
+e:"xs sélectionne sur un niveau arbitraire du MultiIndex (df.loc['AAPL'] ne marcherait que si ticker était le PREMIER niveau). drop_level=False pour garder le niveau."},
+
+{t:"pandas",d:"moyen",q:"Le slicing par plage sur un niveau de MultiIndex exige :",o:["Rien","Un index TRIÉ lexicographiquement (sort_index) — sinon UnsortedIndexError","Un seul niveau","loc interdit sur MultiIndex"],a:1,
+e:"PerformanceWarning/UnsortedIndexError sur du slicing MultiIndex non trié. sort_index() après toute construction de MultiIndex est un réflexe."},
+
+{t:"pandas",d:"moyen",q:"df.stack() et les NaN créés par le pivot :",o:["Toujours conservés","Supprimés par défaut (dropna=True historiquement) — les garder demande un paramètre explicite","Convertis en 0","Erreur"],a:1,
+e:"stack jette par défaut les combinaisons absentes. Si la grille complète dates × tickers importe (calcul de couverture), penser à dropna=False / future_stack."},
+
+{t:"pandas",d:"facile",q:"s.dt.dayofweek pour un lundi vaut :",o:["1","0 (lundi=0, dimanche=6)","7","'Monday'"],a:1,
+e:"Convention pandas/Python : lundi = 0. Filtrer les week-ends : s.dt.dayofweek < 5. (En SQL ou d'autres écosystèmes, dimanche=0 — vérifier à chaque pont.)"},
+
+{t:"pandas",d:"facile",q:"(d2 - d1) entre deux colonnes datetime, puis récupérer un nombre de jours :",o:["(d2 - d1).days","(d2 - d1).dt.days — le résultat est une Series de Timedelta","int(d2 - d1)","(d2 - d1).astype(int) directement"],a:1,
+e:"La soustraction donne des Timedelta ; l'accessor .dt.days (ou .dt.total_seconds()) extrait la valeur numérique. .days sans .dt ne marche que sur un Timedelta scalaire."},
+
+{t:"pandas",d:"piege",q:"df.to_csv('f.csv') puis pd.read_csv('f.csv') : d'où vient la colonne 'Unnamed: 0' ?",o:["Un bug d'encodage","to_csv écrit l'INDEX par défaut ; à la relecture il devient une colonne sans nom — index=False à l'écriture ou index_col=0 à la lecture","Une colonne vide du fichier","Du séparateur"],a:1,
+e:"Le couple écriture-avec-index / lecture-sans-index_col est l'origine du fameux 'Unnamed: 0'. En général : to_csv(index=False) sauf si l'index porte de l'information (dates)."},
+
+{t:"pandas",d:"moyen",q:"groupby sur une colonne category avec des catégories sans aucune ligne :",o:["Elles n'apparaissent jamais","Selon observed=, les catégories VIDES peuvent apparaître (effectif 0 / NaN) — observed=True les exclut (nouveau défaut)","Erreur","Elles sont fusionnées"],a:1,
+e:"Historiquement observed=False faisait surgir toutes les catégories déclarées, même vides — lignes fantômes surprenantes. Le défaut a basculé vers True ; expliciter le paramètre rend le code robuste."},
+
+{t:"pandas",d:"moyen",q:"pd.Series([1, 2, None], dtype='Int64') (I majuscule) :",o:["Identique à int64","Dtype entier NULLABLE : les manquants sont pd.NA, pas de cast en float","Erreur : None interdit avec des entiers","Convertit None en 0"],a:1,
+e:"Les dtypes à majuscule (Int64, Float64, boolean) supportent pd.NA nativement — la solution au problème 'mes IDs entiers deviennent des floats'."},
+
+{t:"pandas",d:"facile",q:"s.nlargest(3) par rapport à s.sort_values(ascending=False).head(3) :",o:["Résultats différents","Même résultat, nlargest plus efficace (sélection partielle, pas de tri complet)","nlargest ignore les NaN différemment et plante","sort_values est recommandé"],a:1,
+e:"Même logique que côté DataFrame : sélection partielle O(n) contre tri O(n log n). Les NaN sont exclus par les deux."}
+);
+
+// ============ PYTHON AVANCÉ (+90) ============
+BANK.push(
+{t:"python",d:"piege",q:"itertools.groupby(data, key=f) donne des résultats surprenants si :",o:["data contient des doublons","data n'est PAS TRIÉE par la clé — groupby ne regroupe que les éléments CONSÉCUTIFS","f retourne des chaînes","data est un générateur"],a:1,
+e:"Contrairement à pandas, itertools.groupby regroupe les runs consécutifs : ['a','b','a'] donne 3 groupes. Toujours sorted(data, key=f) avant. Piège d'entretien très fréquent."},
+
+{t:"python",d:"moyen",q:"Nombre d'éléments de combinations(range(5), 2) vs permutations(range(5), 2) :",o:["10 et 10","10 et 20 — combinations ignore l'ordre, permutations en tient compte","20 et 10","25 et 25"],a:1,
+e:"C(5,2) = 10 paires non ordonnées ; A(5,2) = 5×4 = 20 arrangements. combinations produit des tuples triés selon l'ordre d'entrée, sans répétition d'indices."},
+
+{t:"python",d:"facile",q:"Remplacer deux boucles imbriquées sur a et b :",o:["zip(a, b)","itertools.product(a, b) — toutes les paires (x, y)","itertools.chain(a, b)","map(a, b)"],a:1,
+e:"product = produit cartésien (équivalent des boucles imbriquées). zip apparie position par position, chain concatène. Trois outils, trois usages."},
+
+{t:"python",d:"facile",q:"Parcourir plusieurs listes à la suite sans les concaténer en mémoire :",o:["sum(lists)","itertools.chain(l1, l2, l3) — itération paresseuse","l1 + l2 + l3 obligatoire","zip(l1, l2, l3)"],a:1,
+e:"chain itère sans créer de liste intermédiaire. chain.from_iterable(lists) pour une liste de listes. Sur de gros volumes, économise mémoire et temps."},
+
+{t:"python",d:"moyen",q:"Prendre les 10 premiers éléments d'un GÉNÉRATEUR g :",o:["g[:10]","itertools.islice(g, 10) — les générateurs ne supportent pas le slicing","list(g)[:10] sans inconvénient","g.head(10)"],a:1,
+e:"g[:10] → TypeError (pas de __getitem__). islice consomme paresseusement les 10 premiers ; list(g)[:10] matérialiserait TOUT le générateur — potentiellement infini."},
+
+{t:"python",d:"facile",q:"itertools.accumulate([1, 2, 3, 4]) produit :",o:["[10]","[1, 3, 6, 10] — les sommes cumulées (func= pour un autre opérateur)","[1, 2, 3, 4]","[4, 3, 2, 1]"],a:1,
+e:"accumulate = scan/cumsum paresseux. Avec func=operator.mul : produits cumulés ; avec max : maximum courant (drawdown en pur Python)."},
+
+{t:"python",d:"moyen",q:"zip_longest(a, b, fillvalue=0) par rapport à zip :",o:["Identique","Continue jusqu'au plus LONG en comblant avec fillvalue (zip s'arrête au plus court)","S'arrête au plus court aussi","Lève une erreur si tailles différentes"],a:1,
+e:"zip tronque silencieusement ; zip_longest complète. Troisième option : zip(strict=True) qui lève une erreur — le plus sûr pour des données censées être alignées."},
+
+{t:"python",d:"piege",q:"a, b = itertools.tee(g) sur un générateur g. Piège principal :",o:["a et b partagent l'épuisement","Si on avance beaucoup a sans toucher b, tee BUFFERISE tout l'écart en mémoire","tee copie les données deux fois d'office","b est vide"],a:1,
+e:"tee garde en mémoire tout ce qu'un clone a lu et pas l'autre. Itérer a entièrement avant b ≈ stocker toute la séquence. Dans ce cas, autant faire list(g)."},
+
+{t:"python",d:"facile",q:"Counter('abracadabra').most_common(2) retourne :",o:["{'a': 5, 'b': 2}","[('a', 5), ('b', 2)] — liste de tuples triée par effectif décroissant","['a', 'b']","5"],a:1,
+e:"most_common retourne des paires (élément, effectif). Counter supporte aussi l'arithmétique (c1 + c2, c1 - c2) — pratique pour des inventaires de positions."},
+
+{t:"python",d:"moyen",q:"File FIFO avec ajout/retrait aux deux extrémités en O(1) :",o:["list (append/pop(0))","collections.deque — list.pop(0) est O(n) (décalage de tous les éléments)","dict","tuple"],a:1,
+e:"deque a des opérations O(1) amorties aux deux bouts (+ maxlen pour une fenêtre glissante auto-tronquée). list.pop(0) recopie tout le reste à chaque appel."},
+
+{t:"python",d:"facile",q:"Un namedtuple :",o:["Est mutable","Est IMMUABLE — pour 'modifier' un champ : nt._replace(px=101.5) retourne une copie","Permet nt.px = 101.5","N'a pas d'accès par index"],a:1,
+e:"namedtuple hérite de tuple : immuable, léger, accès par nom ET par position. _replace crée une nouvelle instance. Alternative moderne mutable contrôlée : dataclass."},
+
+{t:"python",d:"moyen",q:"Dans un tas heapq h (liste), le plus petit élément est :",o:["h[-1]","h[0] — heapq est un MIN-heap ; pour un max-heap, on insère les valeurs négées","h[len(h)//2]","Inconnu sans heappop"],a:1,
+e:"Invariant du tas : h[0] est le minimum (le reste n'est PAS trié). heappush/heappop en O(log n), heapify en O(n). Max-heap : pousser -x. Classique pour les order books et top-k en streaming."},
+
+{t:"python",d:"facile",q:"d.get('k', 0) quand 'k' est absent :",o:["KeyError","Retourne 0 sans modifier le dict","Insère k=0 dans le dict","Retourne None toujours"],a:1,
+e:"get retourne le défaut SANS insertion. setdefault, lui, insère le défaut s'il est absent (et le retourne). Différence subtile mais importante pour les accumulations."},
+
+{t:"python",d:"moyen",q:"d.setdefault('k', []).append(x) :",o:["Écrase d['k'] à chaque appel","Crée la liste seulement si 'k' absent, puis ajoute x — équivalent compact de defaultdict(list)","KeyError si absent","Crée une liste à chaque appel et la jette"],a:1,
+e:"setdefault retourne la valeur existante ou insère-et-retourne le défaut. (Nuance perf : le défaut [] est construit à chaque appel même si inutilisé — defaultdict évite ça.)"},
+
+{t:"python",d:"piege",q:"x = {} crée :",o:["Un set vide","Un DICT vide — le set vide s'écrit set()","Au choix selon le contexte","Un frozenset"],a:1,
+e:"{} est historiquement réservé au dict. {1, 2} est bien un set, mais {} ne peut pas l'être. Piège de débutant qui mord encore : ajouter à x avec .add() → AttributeError."},
+
+{t:"python",d:"moyen",q:"d3 = {**d1, **d2} (ou d1 | d2) quand une clé existe dans les deux :",o:["Erreur de collision","La valeur de d2 (le DERNIER) gagne","La valeur de d1 gagne","Les valeurs sont fusionnées en liste"],a:1,
+e:"En fusion de dicts, la dernière source écrase. Idiome config : {**defauts, **overrides}. L'opérateur | (3.9+) suit la même règle."},
+
+{t:"python",d:"facile",q:"Éléments présents dans le set a mais pas dans b :",o:["a - b","a + b","a & b","a ^ b"],a:0,
+e:"- = différence, & = intersection, | = union, ^ = différence symétrique (dans l'un OU l'autre mais pas les deux). À dérouler sans hésiter en entretien."},
+
+{t:"python",d:"moyen",q:"Utiliser un ensemble comme clé de dict :",o:["set marche directement","frozenset({1, 2}) — immuable donc hashable, contrairement à set","Impossible dans tous les cas","Convertir en str obligatoirement"],a:1,
+e:"set est mutable → non hashable. frozenset est sa version figée, hashable, avec les mêmes opérations ensemblistes en lecture."},
+
+{t:"python",d:"moyen",q:"@lru_cache sur une fonction fib récursive naïve change la complexité de :",o:["O(n) à O(1)","O(2ⁿ) à O(n) — chaque sous-problème n'est calculé qu'une fois (mémoïsation)","Rien, c'est du sucre syntaxique","O(n²) à O(n log n)"],a:1,
+e:"La mémoïsation transforme l'arbre exponentiel d'appels en chaîne linéaire. Conditions : arguments hashables, fonction pure. LE décorateur à citer en entretien algo."},
+
+{t:"python",d:"facile",q:"functools.partial(f, x=2) :",o:["Appelle f immédiatement","Retourne une nouvelle fonction avec x pré-rempli (application partielle)","Modifie f globalement","Cache les résultats de f"],a:1,
+e:"partial fige des arguments — pratique pour passer des callbacks paramétrés (callable de pricing avec strike figé, etc.) sans lambda."},
+
+{t:"python",d:"moyen",q:"functools.reduce(lambda a, b: a*b, [1, 2, 3, 4]) vaut :",o:["10","24 — applique l'opération en cascade ((1·2)·3)·4","[1, 2, 6, 24]","Erreur"],a:1,
+e:"reduce replie la séquence en une seule valeur (initial= pour le cas vide). Pour les cumuls intermédiaires : itertools.accumulate. Pour un produit : math.prod est plus direct."},
+
+{t:"python",d:"moyen",q:"def f(a, *, b): rend b :",o:["Optionnel","KEYWORD-ONLY : f(1, 2) échoue, il faut f(1, b=2)","Positionnel uniquement","Variadique"],a:1,
+e:"Tout paramètre après * doit être passé par nom — protège les signatures contre les appels positionnels ambigus. Symétriquement, / rend les paramètres précédents POSITIONAL-ONLY."},
+
+{t:"python",d:"facile",q:"first, *mid, last = [1, 2, 3, 4, 5] :",o:["Erreur","first=1, mid=[2, 3, 4], last=5 — unpacking étendu","first=1, mid=2, last=[3,4,5]","mid est un tuple"],a:1,
+e:"L'étoile absorbe le milieu dans une LISTE (même depuis un tuple). Très utile pour séparer tête/queue sans indices."},
+
+{t:"python",d:"facile",q:"Échanger deux variables sans temporaire :",o:["a = b; b = a","a, b = b, a — le membre de droite est évalué AVANT les assignations","swap(a, b)","a ^= b deux fois seulement"],a:1,
+e:"Le tuple de droite est construit d'abord, puis dépaqueté : pas d'écrasement. L'option A perd la valeur de a."},
+
+{t:"python",d:"piege",q:"def f(t=time.time()): ... t vaut :",o:["L'heure de chaque appel","L'heure de la DÉFINITION de f, figée pour toujours — défaut évalué une seule fois","None","Erreur"],a:1,
+e:"Même mécanique que le défaut mutable : l'expression par défaut est évaluée à la définition. Pour 'maintenant à chaque appel' : t=None puis t = time.time() if t is None else t."},
+
+{t:"python",d:"piege",q:"def f(x: int) -> int: return x. Que fait f('hello') ?",o:["TypeError à l'appel","Retourne 'hello' — les annotations de type ne sont PAS vérifiées à l'exécution","Convertit en int","Warning"],a:1,
+e:"Les type hints sont de la documentation exploitée par des outils STATIQUES (mypy, pyright), pas par l'interpréteur. Aucune validation runtime sans lib dédiée (pydantic, beartype)."},
+
+{t:"python",d:"facile",q:"Une lambda peut contenir :",o:["Plusieurs instructions","UNE seule expression (pas d'assignation, pas de boucle for-instruction, pas de return explicite)","Des try/except","Tout ce qu'une fonction peut"],a:1,
+e:"lambda = expression unique dont la valeur est retournée. Dès que la logique grossit : une vraie def, plus lisible et débogable."},
+
+{t:"python",d:"moyen",q:"Sans @functools.wraps, un décorateur 'casse' :",o:["La valeur de retour","__name__ et __doc__ de la fonction décorée (ils deviennent ceux du wrapper)","Les arguments","Le cache"],a:1,
+e:"wraps recopie les métadonnées de la fonction d'origine sur le wrapper — important pour le debugging, la doc, et certains frameworks qui introspectent les noms."},
+
+{t:"python",d:"moyen",q:"@deco1 puis @deco2 (deco1 au-dessus) sur f : l'ordre d'application est :",o:["deco1 puis deco2","deco2 d'abord (le plus PROCHE de f), puis deco1 : f = deco1(deco2(f))","Simultané","Alphabétique"],a:1,
+e:"Les décorateurs s'appliquent de bas en haut. L'ordre compte : @lru_cache au-dessus de @timer ne mesure pas la même chose que l'inverse."},
+
+{t:"python",d:"piege",q:"'www.example.com'.strip('wcom.') retourne :",o:["'example'","'example' aussi car strip retire un ENSEMBLE de caractères aux deux bouts, pas un préfixe/suffixe littéral","'www.example'","'example.com'"],a:1,
+e:"strip(chars) retire tous les caractères de l'ensemble donné tant qu'il en trouve aux extrémités — ici w, c, o, m, '.' → 'example'. Pour retirer un préfixe exact : removeprefix (3.9+). Piège très vicieux."},
+
+{t:"python",d:"moyen",q:"'a  b\\tc'.split() par rapport à .split(' ') :",o:["Identiques","split() sans argument découpe sur TOUT espace blanc et fusionne les répétitions (pas de chaînes vides) ; split(' ') produit des '' entre espaces consécutifs","split(' ') fusionne aussi","split() garde les tabs"],a:1,
+e:"split() est le bon défaut pour du texte sale ; split(sep) est strict et conserve les champs vides — pertinent pour du CSV-like où les vides comptent."},
+
+{t:"python",d:"facile",q:"f'{0.07843:.2%}' produit :",o:["'0.08%'","'7.84%' — le format % multiplie par 100 et ajoute le signe","'7.8%'","Erreur"],a:1,
+e:"Le type de format % gère la conversion en pourcentage. Aussi : ':.4f' (décimales), ':,' (séparateur de milliers), ':.3e' (scientifique), ':+.2f' (signe forcé — pratique pour des PnL)."},
+
+{t:"python",d:"facile",q:"f'{px=}' avec px = 101.5 affiche :",o:["'101.5'","'px=101.5' — le = de debug affiche l'expression ET sa valeur","'px'","Erreur"],a:1,
+e:"Syntaxe de debug (3.8+) : f'{px=:.2f}' marche aussi avec un format. Gain de temps réel pour les print de débogage."},
+
+{t:"python",d:"piege",q:"'10' < '9' vaut :",o:["False","True — comparaison LEXICOGRAPHIQUE : '1' < '9' tranche dès le premier caractère","Erreur","Dépend de la locale"],a:1,
+e:"Les chaînes se comparent caractère par caractère (codes Unicode). Trier des nombres stockés en str donne 1, 10, 2, 21, 3... Convertir avant de trier : key=int."},
+
+{t:"python",d:"facile",q:"int('4.2') :",o:["4","ValueError — int() ne parse pas les décimaux ; int(float('4.2')) → 4","4.2","5"],a:1,
+e:"int(str) n'accepte que des entiers littéraux. Passer par float d'abord (qui tronque ensuite vers zéro via int())."},
+
+{t:"python",d:"piege",q:"bool('False') vaut :",o:["False","True — toute chaîne NON VIDE est truthy, son contenu n'est pas interprété","Erreur","None"],a:1,
+e:"Seule la chaîne vide est falsy. Parser un CSV de 'True'/'False' avec bool() rend tout True. Solution : s == 'True', ou json.loads(s.lower())."},
+
+{t:"python",d:"piege",q:"Decimal(0.1) et Decimal('0.1') :",o:["Identiques","Decimal(0.1) hérite de l'ERREUR binaire du float (0.1000000000000000055...) ; Decimal('0.1') est exact","Decimal('0.1') est approximatif","Les deux sont exacts"],a:1,
+e:"Construire Decimal depuis un float fige son imprécision. TOUJOURS construire depuis une chaîne (ou un int). Vital dès qu'on touche à des montants monétaires."},
+
+{t:"python",d:"facile",q:"Fraction(1, 3) + Fraction(1, 6) vaut :",o:["0.5 (float)","Fraction(1, 2) — arithmétique rationnelle EXACTE","Fraction(2, 9)","Erreur"],a:1,
+e:"fractions.Fraction calcule sans aucune erreur d'arrondi (numérateur/dénominateur entiers). Utile pour des probas exactes ou vérifier un calcul flottant."},
+
+{t:"python",d:"facile",q:"divmod(17, 5) retourne :",o:["3.4","(3, 2) — le quotient entier ET le reste en un appel","(2, 3)","[3, 2]"],a:1,
+e:"divmod(a, b) = (a // b, a % b). Idiomatique pour les conversions (secondes → h/m/s, cents → euros/cents)."},
+
+{t:"python",d:"moyen",q:"pow(2, 1000, 97) :",o:["Déborde","Calcule 2¹⁰⁰⁰ mod 97 EFFICACEMENT (exponentiation modulaire rapide, sans matérialiser 2¹⁰⁰⁰)","Vaut 2¹⁰⁰⁰ / 97","Erreur de syntaxe"],a:1,
+e:"Le troisième argument de pow déclenche l'exponentiation modulaire en O(log n) multiplications — standard en crypto et questions d'arithmétique d'entretien."},
+
+{t:"python",d:"facile",q:"round(3.14159, 2) et round(3.7) retournent des types :",o:["float et float","float (3.14) et INT (4) — sans ndigits, round retourne un entier","int et int","str et int"],a:1,
+e:"round(x) → int ; round(x, n) → float (même round(x, 0) → float !). La différence de type surprend dans des comparaisons ou du JSON."},
+
+{t:"python",d:"moyen",q:"math.isclose(a, b) utilise par défaut :",o:["Une tolérance absolue de 1e-9","Une tolérance RELATIVE de 1e-9 (et abs_tol=0.0 — donc isclose(x, 0.0) est presque toujours False !)","atol=1e-8 comme NumPy","Une comparaison exacte"],a:1,
+e:"Piège du abs_tol=0 : comparer à zéro échoue car la tolérance relative s'annule. Pour tester ≈0 : math.isclose(x, 0, abs_tol=1e-12). NumPy a le réglage inverse (atol=1e-8 non nul)."},
+
+{t:"python",d:"piege",q:"taille = compte or 10 quand compte vaut 0 (valeur légitime) :",o:["taille = 0","taille = 10 — 0 est falsy, le or saute à la valeur de droite : bug silencieux","Erreur","taille = False"],a:1,
+e:"L'idiome 'or défaut' écrase TOUTES les valeurs falsy : 0, '', [], 0.0. Pour ne traiter que l'absence : taille = compte if compte is not None else 10. Bug réel sur des quantités/prix nuls."},
+
+{t:"python",d:"moyen",q:"'a' and 'b' vaut :",o:["True","'b' — and/or retournent un OPÉRANDE, pas un booléen","'a'","'ab'"],a:1,
+e:"and retourne le premier opérande falsy, sinon le dernier ; or retourne le premier truthy. C'est ce qui rend possible l'idiome x or défaut — et ses pièges."},
+
+{t:"python",d:"facile",q:"Idiome recommandé pour tester l'absence de valeur :",o:["x == None","x is None — None est un singleton, l'identité est le test correct (et insensible aux __eq__ exotiques)","not x","x.empty()"],a:1,
+e:"PEP 8 : is None / is not None. not x serait vrai aussi pour 0, '', [] — exactement le bug de l'idiome or."},
+
+{t:"python",d:"moyen",q:"if x != 0 and 1/x > 2: — pourquoi pas de ZeroDivisionError quand x = 0 ?",o:["Python vérifie les divisions à l'avance","Évaluation en COURT-CIRCUIT : le second terme n'est jamais évalué si le premier est False","1/0 vaut inf","Il y a bien une erreur"],a:1,
+e:"and s'arrête au premier False. Le court-circuit sert de garde : ordre des conditions = sécurité. Idem or qui s'arrête au premier True."},
+
+{t:"python",d:"moyen",q:"while (chunk := f.read(8192)): — l'opérateur := :",o:["Compare chunk à f.read","ASSIGNE et retourne la valeur dans l'expression (walrus, 3.8+) — évite la duplication lecture/test","Est une égalité approchée","Crée une variable globale"],a:1,
+e:"Le walrus fusionne assignation et test : boucles de lecture, compréhensions avec valeur réutilisée ([y for x in data if (y := f(x)) > 0])."},
+
+{t:"python",d:"facile",q:"'lo' in 'hello' vaut :",o:["False","True — in sur les chaînes teste la SOUS-CHAÎNE","Erreur","Seulement avec regex"],a:1,
+e:"Test de sous-chaîne natif, O(n·m) au pire. Pour des recherches répétées d'un motif complexe : re compilé."},
+
+{t:"python",d:"piege",q:"Que vaut Order.fills après le code suivant ?",c:`class Order:
+    fills = []          # attribut de classe
+    def add(self, qty):
+        self.fills.append(qty)
+
+o1, o2 = Order(), Order()
+o1.add(100)
+o2.add(50)`,o:["o1.fills=[100], o2.fills=[50]","Les DEUX voient [100, 50] : l'attribut de classe mutable est PARTAGÉ par toutes les instances","[] pour les deux","Erreur"],a:1,
+e:"fils est rangé sur la CLASSE : self.fills le trouve via la résolution d'attributs et tous les objets mutent la même liste. Init correct : self.fills = [] dans __init__. Piège OOP n°1."},
+
+{t:"python",d:"moyen",q:"obj.x = 5 quand x est un attribut de classe :",o:["Modifie l'attribut de classe pour tout le monde","Crée un attribut d'INSTANCE qui MASQUE l'attribut de classe pour cet objet seulement","Erreur","Supprime l'attribut de classe"],a:1,
+e:"L'assignation sur l'instance ne touche jamais la classe : elle crée une entrée dans obj.__dict__ qui a priorité en lecture. (C'est l'inverse de la mutation self.liste.append qui, elle, modifie l'objet partagé.)"},
+
+{t:"python",d:"moyen",q:"@classmethod vs @staticmethod :",o:["Synonymes","classmethod reçoit la CLASSE (cls) — idéal pour les constructeurs alternatifs ; staticmethod ne reçoit rien (simple fonction rangée dans la classe)","staticmethod reçoit cls","classmethod reçoit l'instance"],a:1,
+e:"Order.from_json(s) (classmethod, retourne cls(...)) respecte l'héritage ; une staticmethod est une fonction utilitaire à portée de namespace."},
+
+{t:"python",d:"facile",q:"@property sur une méthode notional(self) permet :",o:["De la rendre statique","D'y accéder SANS parenthèses (o.notional) — attribut calculé, avec setter optionnel","De la cacher","De la mettre en cache"],a:1,
+e:"property transforme un accès attribut en appel de méthode : encapsulation sans changer l'API. (functools.cached_property ajoute la mémoïsation.)"},
+
+{t:"python",d:"moyen",q:"__repr__ vs __str__ :",o:["Identiques","repr vise le DÉVELOPPEUR (non ambigu, idéalement ré-évaluable) ; str vise l'affichage. Sans __str__, print utilise __repr__","str est prioritaire partout","repr est déprécié"],a:1,
+e:"Dans un container (liste de Trades), c'est __repr__ qui s'affiche — le définir rend le debugging infiniment plus agréable. Règle : toujours définir au moins __repr__."},
+
+{t:"python",d:"moyen",q:"__slots__ = ('px', 'qty') dans une classe :",o:["Rend la classe immuable","Supprime le __dict__ par instance : mémoire réduite et attributs limités à la liste — utile pour des millions de petits objets (ticks)","Accélère les méthodes","Active le multithreading"],a:1,
+e:"Sans __dict__, chaque instance économise ~50-100 octets et les fautes de frappe d'attributs lèvent AttributeError. Contrepartie : pas d'attributs dynamiques."},
+
+{t:"python",d:"piege",q:"On définit __eq__ sur une classe sans toucher à __hash__. Conséquence :",o:["Rien","La classe devient NON HASHABLE (hash mis à None) : impossible en clé de dict ou dans un set","Le hash par défaut reste","Erreur à la définition"],a:1,
+e:"Contrat eq/hash : des objets égaux doivent avoir le même hash. Python préfère désactiver le hash que le violer. Définir __hash__ en cohérence (ou dataclass(eq=True, frozen=True) qui gère tout)."},
+
+{t:"python",d:"piege",q:"@dataclass avec fills: list = [] :",o:["Fonctionne","ValueError à la DÉFINITION : les défauts mutables sont interdits — utiliser field(default_factory=list)","Liste partagée silencieusement","Liste indépendante par instance"],a:1,
+e:"Les dataclasses détectent le piège du défaut mutable et refusent explicitement. default_factory fabrique un nouvel objet par instance — le fix institutionnalisé."},
+
+{t:"python",d:"moyen",q:"@dataclass(frozen=True) :",o:["Empêche l'instanciation","Rend les instances IMMUABLES (assignation → FrozenInstanceError) et hashables par défaut","Fige les valeurs par défaut","Interdit l'héritage"],a:1,
+e:"frozen=True donne des objets-valeurs sûrs (clés de dict, éléments de set, partage sans risque). Avec eq=True (défaut), le hash est dérivé des champs."},
+
+{t:"python",d:"moyen",q:"Dans Child.__init__, initialiser correctement le parent :",o:["Parent.__init__() sans argument","super().__init__(...) — suit le MRO, robuste à l'héritage multiple","self.__init__()","Rien, c'est automatique"],a:1,
+e:"L'__init__ parent n'est PAS appelé automatiquement si l'enfant en définit un. super() délègue selon le MRO — appel explicite indispensable."},
+
+{t:"python",d:"moyen",q:"class C(A, B) où A et B définissent f(). C().f() appelle :",o:["B.f (dernier)","A.f — le MRO va de gauche à droite (C → A → B), vérifiable via C.__mro__","Les deux","Erreur d'ambiguïté"],a:1,
+e:"La linéarisation C3 ordonne la recherche : la classe la plus à gauche gagne. C.__mro__ affiche l'ordre exact — à citer si la question tombe."},
+
+{t:"python",d:"facile",q:"Tester le type en acceptant les sous-classes :",o:["type(x) == Order","isinstance(x, Order) — type() == échoue sur les sous-classes (LimitOrder ne passerait pas)","x.__class__ is Order","hasattr(x, 'Order')"],a:1,
+e:"isinstance respecte l'héritage (et accepte un tuple de types). type(x) == T est un test strict, presque toujours trop rigide."},
+
+{t:"python",d:"facile",q:"Capturer deux types d'exceptions dans un même except :",o:["except ValueError, KeyError:","except (ValueError, KeyError) as e: — un TUPLE de types","Deux blocs obligatoires","except ValueError or KeyError:"],a:1,
+e:"La syntaxe à virgule sans parenthèses est du Python 2. Le tuple est la forme moderne ; deux blocs restent utiles si les traitements diffèrent."},
+
+{t:"python",d:"moyen",q:"La clause else d'un try s'exécute :",o:["Toujours","Seulement si AUCUNE exception n'a été levée dans le try — code 'cas nominal' hors de la zone protégée","Si une exception a été levée","Avant le try"],a:1,
+e:"try/except/else/finally : else garde le try minimal (on ne capture pas par accident une exception du code de suite). Construction méconnue qui fait bonne impression."},
+
+{t:"python",d:"piege",q:"Pourquoi 'except:' nu est-il dangereux ?",o:["Syntaxe invalide","Il capture TOUT, y compris KeyboardInterrupt et SystemExit — le programme devient intuable ; utiliser except Exception au minimum","Il est plus lent","Il ne capture rien"],a:1,
+e:"Ctrl-C lève KeyboardInterrupt qui hérite de BaseException : un except nu l'avale. except Exception épargne les signaux de contrôle. (Et logger e, jamais pass silencieux.)"},
+
+{t:"python",d:"moyen",q:"raise PricingError('bad vol') from e :",o:["Remplace e sans trace","CHAÎNE les exceptions : la cause d'origine reste visible dans la traceback ('The above exception was the direct cause...')","Supprime la traceback","Relance e"],a:1,
+e:"from préserve le contexte causal — crucial pour déboguer des erreurs ré-emballées en exceptions métier. from None, à l'inverse, masque volontairement la cause."},
+
+{t:"python",d:"moyen",q:"L'idiome EAFP en Python :",o:["Vérifier toutes les préconditions avant d'agir","'Easier to Ask Forgiveness than Permission' : tenter et capturer l'exception (try/except KeyError) plutôt que tester avant (if k in d)","Une convention de nommage","Un pattern de classe"],a:1,
+e:"Pythonique et souvent plus rapide quand le cas nominal domine (un seul lookup au lieu de deux), et sans race condition entre le test et l'action."},
+
+{t:"python",d:"facile",q:"with open(f) as fh: garantit :",o:["Que f existe","La FERMETURE du fichier même si une exception survient dans le bloc (__exit__ toujours appelé)","De meilleures perfs de lecture","Un verrou exclusif"],a:1,
+e:"Le context manager équivaut à try/finally: close(). Même logique pour les locks, connexions DB, sessions. Réflexe systématique pour toute ressource."},
+
+{t:"python",d:"moyen",q:"@contextlib.contextmanager sur une fonction génératrice :",o:["La rend asynchrone","Transforme un générateur à UN yield en context manager : avant le yield = __enter__, après = __exit__ (mettre la sortie dans un finally)","Crée un décorateur","Mémoïse la fonction"],a:1,
+e:"Le moyen le plus court d'écrire un context manager (timer, répertoire temporaire, override de config). Le finally autour du code post-yield garantit le nettoyage en cas d'exception."},
+
+{t:"python",d:"piege",q:"Utiliser assert pour valider les entrées en production :",o:["Bonne pratique","Dangereux : python -O SUPPRIME tous les asserts — les validations disparaissent ; lever de vraies exceptions (ValueError)","Équivalent à raise","Plus rapide donc préférable"],a:1,
+e:"assert est un outil de DEBUG/invariants internes, désactivable d'un flag. Une validation métier (prix négatif, quantité nulle) doit être un if + raise explicite."},
+
+{t:"python",d:"piege",q:"Que vaut l après ce code ?",c:`l = [1, 2, 3, 4, 5, 6]
+for x in l:
+    if x % 2 == 0:
+        l.remove(x)`,o:["[1, 3, 5]","[1, 3, 5] mais par CHANCE — supprimer pendant l'itération décale les indices et SAUTE des éléments ; avec d'autres données le résultat serait faux","Erreur RuntimeError","[2, 4, 6]"],a:1,
+e:"L'itérateur avance par position : chaque remove décale la suite d'un cran et l'élément suivant est sauté. Ici les pairs sont isolés donc ça 'marche'. [1,2,2,3] donnerait [1,2,3] ! Idiome correct : l = [x for x in l if x % 2]."},
+
+{t:"python",d:"moyen",q:"Supprimer des clés d'un dict pendant qu'on itère dessus :",o:["Fonctionne","RuntimeError: dictionary changed size during iteration — itérer sur list(d) ou construire un nouveau dict","Les clés sont sautées silencieusement","Seules les nouvelles clés posent problème"],a:1,
+e:"Les dicts (et sets) détectent la modification de taille en cours d'itération. Solutions : for k in list(d): ... del d[k], ou compréhension filtrante (plus propre)."},
+
+{t:"python",d:"facile",q:"l2 = l1[:] puis l2.append(9) :",o:["l1 reçoit aussi le 9","l1 est intact : [:] crée une copie SUPERFICIELLE (nouvelle liste, mêmes objets internes)","Erreur","l2 est une view"],a:1,
+e:"l1[:], list(l1) et l1.copy() sont équivalents : la liste est dupliquée, pas ses éléments. Pour des éléments mutables imbriqués, deepcopy reste nécessaire."},
+
+{t:"python",d:"facile",q:"l.insert(0, x) sur une liste de n éléments coûte :",o:["O(1)","O(n) — tous les éléments sont décalés ; pour des insertions en tête répétées, deque.appendleft est O(1)","O(log n)","O(n log n)"],a:1,
+e:"Les listes Python sont des tableaux dynamiques : rapide en queue (append amorti O(1)), lent en tête. Construire à l'envers + reverse(), ou deque."},
+
+{t:"python",d:"piege",q:"10**8 in range(10**9) s'exécute :",o:["En ~1 seconde (parcours)","INSTANTANÉMENT — range calcule l'appartenance arithmétiquement en O(1), sans matérialiser quoi que ce soit","Avec une MemoryError","En O(log n)"],a:1,
+e:"range est un objet paresseux à __contains__ O(1) (test de bornes + modulo du pas). list(range(10**9)), lui, exploserait la mémoire (~8 Go). Différence lazy/matérialisé à connaître."},
+
+{t:"python",d:"moyen",q:"Différence entre reversed(l) et l[::-1] ?",o:["Aucune","reversed retourne un ITÉRATEUR paresseux (O(1) mémoire) ; l[::-1] construit une nouvelle liste (O(n) mémoire)","reversed copie","[::-1] est paresseux"],a:1,
+e:"Pour un simple parcours inverse : reversed. Pour conserver/réindexer le résultat : la copie [::-1]. Même dualité que map/list-comp."},
+
+{t:"python",d:"facile",q:"sum(['a', 'b', 'c'], '') :",o:["'abc'","TypeError : sum refuse explicitement les chaînes — ''.join(...) est l'outil prévu (et O(n))","'abc' mais lentement","['abc']"],a:1,
+e:"sum sur des str est bloqué volontairement (concaténation quadratique). join préalloue et copie une fois. Même recommandation pour les listes : itertools.chain plutôt que sum(lists, [])."},
+
+{t:"python",d:"piege",q:"max(d) sur un dictionnaire d retourne :",o:["La plus grande valeur","La plus grande CLÉ (itérer un dict = itérer ses clés) — pour la clé de la valeur max : max(d, key=d.get)","La paire (clé, valeur) max","Erreur"],a:1,
+e:"Toutes les fonctions d'itération (max, min, sorted, list) voient les CLÉS. L'argmax d'un dict, idiome d'entretien : max(d, key=d.get)."},
+
+{t:"python",d:"facile",q:"Construire un dict depuis deux listes keys et vals :",o:["dict(keys, vals)","dict(zip(keys, vals))","{keys: vals}","dict.fromkeys(keys, vals)"],a:1,
+e:"zip apparie, dict consomme les paires. (fromkeys donnerait la MÊME valeur — l'objet vals entier — à toutes les clés : piège connexe avec un défaut mutable.)"},
+
+{t:"python",d:"moyen",q:"Trier un dict par valeurs décroissantes :",o:["d.sort(by='values')","dict(sorted(d.items(), key=lambda kv: kv[1], reverse=True))","sorted(d) suffit","Impossible, les dicts ne se trient pas"],a:1,
+e:"sorted sur items() avec une clé sur kv[1], puis reconstruction (l'ordre d'insertion étant garanti, le dict résultant 'reste trié'). sorted(d) seul ne trierait que les clés."},
+
+{t:"python",d:"moyen",q:"Une récursion de profondeur 5000 sans précaution :",o:["Fonctionne","RecursionError : la limite par défaut est ~1000 — passer en itératif (ou sys.setrecursionlimit, avec prudence)","Stack overflow système","S'optimise en boucle automatiquement"],a:1,
+e:"Python n'a PAS d'optimisation des appels terminaux : toute récursion profonde doit être réécrite avec une pile explicite ou une boucle. Question fréquente après un exercice récursif."},
+
+{t:"python",d:"moyen",q:"sum(x*x for x in data) face à sum([x*x for x in data]) :",o:["Identiques en tout","La genexp évite de matérialiser la liste intermédiaire : O(1) mémoire au lieu de O(n)","La liste est plus rapide ET plus légère","La genexp est incorrecte"],a:1,
+e:"Pour une consommation immédiate (sum, max, any), la générateur-expression suffit et économise la mémoire. La liste ne se justifie que pour réutiliser les valeurs."},
+
+{t:"python",d:"piege",q:"t = (1) puis type(t) :",o:["tuple","int — c'est la VIRGULE qui fait le tuple, pas les parenthèses : (1,) ou 1,","tuple vide","Erreur"],a:1,
+e:"(1) est juste 1 parenthésé. Le tuple singleton s'écrit (1,). Bug sournois dans des appels du style f(args=(x)) qui passent un scalaire au lieu d'un tuple."},
+
+{t:"python",d:"facile",q:"s = 'hello'; s[0] = 'H' :",o:["s devient 'Hello'","TypeError : les chaînes sont IMMUABLES — construire une nouvelle chaîne ('H' + s[1:])","Modifie en place","Warning"],a:1,
+e:"Toute 'modification' de chaîne est une reconstruction. Pour des éditions lourdes : passer par une liste de caractères puis join."},
+
+{t:"python",d:"moyen",q:"[1, 2, 3] < [1, 2, 4] vaut :",o:["Erreur","True — comparaison lexicographique élément par élément (premier écart tranche)","False","Compare les longueurs"],a:1,
+e:"Les séquences se comparent comme des mots du dictionnaire : élément par élément, la longueur ne départage qu'en cas de préfixe commun. Permet le tri par clés composites (tuples) sans comparateur."},
+
+{t:"python",d:"moyen",q:"Lookup dans un dict : complexité moyenne et pire cas :",o:["O(1) et O(1) garantis","O(1) amorti, O(n) au pire (collisions de hash massives)","O(log n) partout","O(n) en moyenne"],a:1,
+e:"La table de hachage donne du O(1) en pratique ; le pire cas O(n) est pathologique (hashs adverses). À énoncer précisément quand on annonce des complexités en entretien."},
+
+{t:"python",d:"facile",q:"list.append est :",o:["O(n) à chaque appel","O(1) AMORTI — le tableau sur-alloue géométriquement, les recopies sont rares","O(log n)","O(1) strict toujours"],a:1,
+e:"La sur-allocation rend la moyenne constante malgré des recopies occasionnelles. C'est le 'amorti' qui est attendu dans la réponse."},
+
+{t:"python",d:"moyen",q:"Vider les éléments d'un buffer partagé entre modules sans casser les références :",o:["buffer = []","buffer.clear() (ou buffer[:] = []) — vider l'OBJET plutôt que rebinder le nom local","del buffer","buffer = None"],a:1,
+e:"buffer = [] crée une nouvelle liste : les autres références voient toujours l'ancienne, pleine. clear() mute l'objet partagé. Même distinction que a[:]=0 vs a=0 en NumPy."},
+
+{t:"python",d:"moyen",q:"next(it, None) :",o:["Avance de deux éléments","Retourne le prochain élément OU None si l'itérateur est épuisé — évite le try/except StopIteration","Lève toujours StopIteration","Réinitialise l'itérateur"],a:1,
+e:"Le défaut de next est le moyen propre de consommer prudemment ('premier élément qui matche ou None' : next((x for x in data if cond(x)), None))."},
+
+{t:"python",d:"moyen",q:"bisect.bisect_left vs bisect_right sur une liste triée contenant déjà la valeur :",o:["Identiques","left retourne l'indice AVANT les doublons existants, right APRÈS — détermine de quel côté s'insère un égal","right insère avant","left supprime les doublons"],a:1,
+e:"Recherche binaire O(log n) sur liste triée : bisect_left(a, x) est aussi l'idiome pour tester la présence/le rang. insort maintient le tri à l'insertion (mais en O(n) à cause du décalage)."},
+
+{t:"python",d:"moyen",q:"heapq.nsmallest(5, data, key=f) face à sorted(data, key=f)[:5] :",o:["Toujours identiques en perf","nsmallest est O(n log k) — nettement mieux que le tri complet O(n log n) quand k << n","sorted est plus rapide","nsmallest trie tout aussi"],a:1,
+e:"Sélection partielle par tas : pour un top-5 sur des millions d'éléments, l'écart est massif. Le pendant pur-Python de np.argpartition."},
+
+{t:"python",d:"facile",q:"enumerate(prices, start=1) :",o:["Saute le premier élément","Numérote à partir de 1 au lieu de 0 — l'élément reste le même","Commence à l'indice 1 de la liste","Erreur"],a:1,
+e:"start ne décale que le COMPTEUR, pas l'itération. Évite les i+1 manuels dans les affichages."},
+
+{t:"python",d:"moyen",q:"Mesurer proprement le temps d'exécution d'un petit snippet :",o:["time.time() autour, une fois","timeit (module ou %timeit) — répète des milliers de fois et neutralise le bruit ; time.time() sur un appel unique est dominé par la variance","print de l'heure","time.sleep"],a:1,
+e:"Pour du micro-benchmark, une exécution unique ne veut rien dire (caches, GC, OS). timeit répète et rapporte le meilleur/moyenne. time.perf_counter() pour des blocs plus longs."},
+
+{t:"python",d:"moyen",q:"json.dumps({'qty': np.int64(5)}) :",o:["'{\"qty\": 5}'","TypeError : les types NumPy ne sont PAS sérialisables par le module json — convertir (int(x), .item(), .tolist())","'{\"qty\": \"5\"}'","Sérialise en binaire"],a:1,
+e:"Erreur extrêmement courante en sortie de pipeline pandas/NumPy vers une API : np.int64/np.float64 ne sont pas des int/float natifs pour json. .item() ou un default= dans dumps règlent le problème."},
+
+{t:"python",d:"facile",q:"Compter les paires (ticker, side) les plus fréquentes dans une liste de trades :",o:["Une double boucle de dicts","Counter((t.ticker, t.side) for t in trades).most_common(10)","set(trades)","sorted(trades).count()"],a:1,
+e:"Counter accepte n'importe quel itérable de clés hashables — les tuples en font des compteurs multi-dimensions immédiats."}
+);
+
+// ============ NUMÉRIQUE / QUANT (+66) ============
+BANK.push(
+{t:"math",d:"moyen",q:"Pour diviser par 10 l'erreur d'une estimation Monte Carlo, il faut multiplier le nombre de simulations par :",o:["10","100 — l'erreur décroît en σ/√N","1000","√10"],a:1,
+e:"Erreur standard MC ∝ 1/√N : un chiffre de précision en plus coûte 100x plus de simulations. C'est LA limite de MC brut, et la motivation des techniques de réduction de variance."},
+
+{t:"math",d:"facile",q:"L'erreur-type de la moyenne empirique de n observations iid d'écart-type σ :",o:["σ","σ/√n","σ/n","σ²/n"],a:1,
+e:"SE = σ/√n. À distinguer de σ (dispersion des données) : la moyenne se précise en √n, pas les observations individuelles."},
+
+{t:"math",d:"moyen",q:"Variables antithétiques en Monte Carlo : on simule avec z ET −z parce que :",o:["Ça double N gratuitement","Les paires négativement corrélées réduisent la VARIANCE de l'estimateur (pour des payoffs monotones)","Ça centre les tirages","Ça supprime le biais"],a:1,
+e:"Var((f(z)+f(−z))/2) < Var(f(z))/2 si Cov(f(z), f(−z)) < 0 — vrai pour f monotone. Quasi gratuit à implémenter : np.concatenate([z, -z]). Réduction de variance la plus demandée en entretien."},
+
+{t:"math",d:"moyen",q:"Variable de contrôle en MC : estimer E[f(X)] via f(X) − β(g(X) − E[g(X)]) où E[g(X)] est connu. Le gain vient de :",o:["Un biais réduit","La corrélation entre f et g : on retranche le bruit explicable par g — variance réduite d'un facteur (1−ρ²)","Moins de tirages nécessaires par définition","La normalisation"],a:1,
+e:"β optimal = Cov(f,g)/Var(g) (une régression !). Exemple canonique : pricer une option asiatique arithmétique avec l'asiatique géométrique (formule fermée) en contrôle."},
+
+{t:"math",d:"moyen",q:"Les suites de Sobol (quasi-Monte Carlo) par rapport aux tirages pseudo-aléatoires :",o:["Sont plus aléatoires","Couvrent l'espace plus uniformément (basse discrépance) : convergence ~1/N au lieu de 1/√N en dimension modérée","Suppriment la variance","Sont plus rapides à générer uniquement"],a:1,
+e:"QMC remplace l'aléa par une couverture déterministe uniforme. Très efficace en dimension faible/modérée ou avec réduction de dimension effective (Brownian bridge). scipy.stats.qmc.Sobol."},
+
+{t:"math",d:"moyen",q:"Méthode de la transformée inverse : pour simuler X de CDF F, on calcule :",o:["F(U)","F⁻¹(U) avec U uniforme sur [0,1]","1 − F(U)","F(U)/U"],a:1,
+e:"Si U ~ U(0,1), alors F⁻¹(U) suit la loi F. Marche pour toute loi à quantile calculable (exponentielle : −ln(1−U)/λ). Base de la simulation, à savoir démontrer en deux lignes."},
+
+{t:"math",d:"facile",q:"Box-Muller transforme :",o:["Deux gaussiennes en deux uniformes","Deux UNIFORMES indépendantes en deux GAUSSIENNES indépendantes (via √(−2 ln U₁)·cos/sin(2πU₂))","Une uniforme en une gaussienne","Des gaussiennes corrélées en indépendantes"],a:1,
+e:"Construction exacte (pas approchée) de normales depuis des uniformes. En pratique NumPy utilise la méthode ziggurat, plus rapide, mais Box-Muller reste la question de cours."},
+
+{t:"math",d:"facile",q:"Estimer π par Monte Carlo avec des points uniformes sur [0,1]² :",o:["π ≈ mean(x + y < 1)","π ≈ 4 · mean(x² + y² < 1) — proportion dans le quart de disque × 4","π ≈ 2 · mean(x² + y² < 1)","π ≈ mean(x·y)"],a:1,
+e:"Aire du quart de disque = π/4. L'estimateur 4·(proportion de points dedans) converge en 1/√N. Exercice de code MC le plus classique qui soit."},
+
+{t:"math",d:"moyen",q:"Théorème central limite, version utile en pratique :",o:["Toute variable devient gaussienne","La MOYENNE de n variables iid (variance finie) est approximativement N(μ, σ²/n) pour n grand — quelle que soit la loi de départ","Les données financières sont gaussiennes","La somme converge vers sa moyenne"],a:1,
+e:"Le TCL porte sur la moyenne/somme normalisée, pas sur les données. Limites pratiques : variance infinie (queues très épaisses) ou dépendance forte cassent l'approximation."},
+
+{t:"math",d:"facile",q:"Loi des grands nombres vs TCL :",o:["Synonymes","LGN : la moyenne empirique CONVERGE vers l'espérance ; TCL : décrit la DISTRIBUTION des fluctuations autour (gaussienne en 1/√n)","Le TCL implique la convergence","La LGN donne la vitesse"],a:1,
+e:"LGN = destination, TCL = forme et vitesse des fluctuations. Les deux justifient Monte Carlo : convergence + barre d'erreur."},
+
+{t:"math",d:"moyen",q:"Le bootstrap estime la distribution d'une statistique en :",o:["Simulant depuis une loi normale ajustée","Ré-échantillonnant les données AVEC REMISE (n parmi n) et recalculant la statistique sur chaque échantillon","Coupant l'échantillon en deux","Permutant les étiquettes"],a:1,
+e:"Avec remise est le point clé (sans remise, chaque échantillon serait identique). Donne des intervalles de confiance sans hypothèse de loi — ex : IC sur un Sharpe. Attention aux séries autocorrélées (block bootstrap)."},
+
+{t:"math",d:"facile",q:"Relation entre corrélation et covariance :",o:["Identiques","ρ = Cov(X,Y)/(σ_X σ_Y) — la corrélation est la covariance NORMALISÉE, dans [−1, 1]","Cov = ρ²","ρ = Cov²"],a:1,
+e:"La covariance dépend des échelles, la corrélation non. Reconstruire une covariance : Cov = ρ σ_X σ_Y — opération constante en construction de matrices d'actifs."},
+
+{t:"math",d:"moyen",q:"Pearson vs Spearman :",o:["Identiques sur données continues","Pearson mesure la dépendance LINÉAIRE ; Spearman la dépendance MONOTONE (corrélation des rangs), robuste aux outliers","Spearman exige la normalité","Pearson est sur les rangs"],a:1,
+e:"Y = X³ : Spearman = 1, Pearson < 1. Sur des données à queues épaisses, un seul outlier peut retourner un Pearson. Spearman = Pearson appliqué aux rangs."},
+
+{t:"math",d:"moyen",q:"Une matrice de corrélation valide doit être :",o:["Inversible","Semi-définie positive (valeurs propres ≥ 0), symétrique, diagonale de 1","Définie positive strictement toujours","Triangulaire"],a:1,
+e:"PSD ⇔ aucune combinaison de portefeuille à variance négative. Une matrice remplie à la main ou estimée par blocs sur fenêtres différentes peut violer la PSD — et faire échouer le Cholesky."},
+
+{t:"math",d:"moyen",q:"Réparer une matrice de corrélation NON PSD (valeur propre négative) :",o:["Ajouter 1 partout","Diagonaliser, CLIPPER les valeurs propres négatives à ~0, reconstruire et renormaliser la diagonale","Prendre la valeur absolue des coefficients","Transposer"],a:1,
+e:"Méthode du clipping spectral : eigh → λ = max(λ, ε) → V diag(λ) Vᵀ → renormaliser. (Higham propose la projection PSD optimale.) Indispensable avant un Cholesky sur des corrélations estimées."},
+
+{t:"math",d:"moyen",q:"Le shrinkage (type Ledoit-Wolf) d'une matrice de covariance estimée consiste à :",o:["Réduire sa taille","La tirer vers une cible structurée (Σ_shrunk = δF + (1−δ)S) pour réduire le bruit d'estimation quand n_obs est faible devant n_actifs","Supprimer les corrélations","Annuler la diagonale"],a:1,
+e:"Avec 50 actifs et 252 jours, la covariance empirique est très bruitée (valeurs propres extrêmes biaisées). Le shrinkage échange un peu de biais contre beaucoup de variance — meilleure covariance hors échantillon."},
+
+{t:"math",d:"piege",q:"Résoudre les moindres carrés via les équations normales (XᵀX)β = Xᵀy plutôt que par QR/SVD :",o:["Recommandé : plus rapide et aussi stable","Dangereux : κ(XᵀX) = κ(X)² — le conditionnement est ÉLEVÉ AU CARRÉ, on perd deux fois plus de chiffres","Strictement équivalent","Nécessaire pour les gros n"],a:1,
+e:"Former XᵀX double la perte de précision (κ=1e8 gérable devient 1e16 fatal en float64). np.linalg.lstsq (SVD) ou QR travaillent sur X directement. Question numérique de référence en entretien quant."},
+
+{t:"math",d:"moyen",q:"Multicolinéarité dans une régression (deux features quasi identiques) :",o:["Améliore le R²","Coefficients instables et énormes en valeurs opposées : XᵀX quasi singulière — les prédictions peuvent rester correctes mais les coefficients n'ont plus de sens","Erreur de calcul systématique","Aucun effet"],a:1,
+e:"Le plan est presque dégénéré : une infinité de combinaisons quasi équivalentes. Diagnostic : VIF, conditionnement. Remèdes : régularisation Ridge, suppression/fusion de features."},
+
+{t:"math",d:"moyen",q:"np.polyfit de degré 15 sur 20 points émet un avertissement de conditionnement. Cause :",o:["Trop de points","La matrice de Vandermonde des monômes x⁰..x¹⁵ est épouvantablement mal conditionnée — réduire le degré, centrer/réduire x, ou base de Chebyshev","Bug NumPy","Les données sont bruitées"],a:1,
+e:"Les monômes deviennent quasi colinéaires sur un intervalle : κ explose exponentiellement avec le degré. numpy.polynomial.chebyshev ou une spline sont les bons outils — le polynôme de degré élevé oscille de toute façon (Runge)."},
+
+{t:"math",d:"facile",q:"La bissection pour trouver une racine de f converge à coup sûr si :",o:["f est convexe","f est continue et CHANGE DE SIGNE sur [a, b] — convergence garantie mais linéaire (1 bit par itération)","f est dérivable","On part près de la racine"],a:1,
+e:"Robustesse maximale, vitesse minimale : ~50 itérations pour la précision machine. Le fallback de sécurité quand Newton diverge."},
+
+{t:"math",d:"moyen",q:"Newton-Raphson par rapport à la bissection :",o:["Toujours préférable","Convergence QUADRATIQUE (les chiffres exacts doublent à chaque pas) mais exige la dérivée et un bon point de départ — peut diverger","Plus lent mais sûr","N'exige rien de plus"],a:1,
+e:"Le couple classique : Newton pour la vitesse, bissection pour la garantie. Brent (scipy.optimize.brentq) combine les deux — la réponse 'production' à citer."},
+
+{t:"math",d:"moyen",q:"Calculer une volatilité implicite à partir d'un prix d'option, c'est résoudre :",o:["Une équation linéaire","Un problème de RACINE : BS(σ) − prix_marché = 0, typiquement par Brent ou Newton (la dérivée étant le VEGA)","Une optimisation convexe multidimensionnelle","Une EDP"],a:1,
+e:"f(σ) = prix_BS(σ) − prix_observé est monotone en σ (vega > 0) : racine unique, brentq sur [1e-4, 5] est robuste. Newton avec le vega analytique est plus rapide mais fragile loin de la monnaie."},
+
+{t:"math",d:"piege",q:"Interpoler une courbe de taux par spline cubique standard peut produire :",o:["Une courbe exacte partout","Des OSCILLATIONS et dépassements (overshoot) entre les piliers — non-monotonie, forwards négatifs ; PCHIP (monotone) est souvent préférable","Une droite","Une erreur"],a:1,
+e:"La spline cubique minimise la courbure mais ne respecte pas la monotonie locale : entre deux piliers proches elle peut surplomber. scipy PchipInterpolator préserve la forme — distinction très appréciée en entretien fixed income."},
+
+{t:"math",d:"facile",q:"Extrapoler un modèle au-delà du domaine de ses données :",o:["Fiable si le R² est bon","Dangereux par nature : aucune contrainte des données là-bas — polynômes et splines divergent vite ; à minima imposer un comportement (plat, asymptote) explicite","Identique à l'interpolation","Recommandé avec une spline"],a:1,
+e:"Le R² mesure l'ajustement DANS le domaine. Hors domaine, le polynôme de degré d part en x^d. Les courbes de taux s'extrapolent plates ou selon un modèle paramétrique (Nelson-Siegel), jamais par la spline brute."},
+
+{t:"math",d:"moyen",q:"Différence finie centrale (f(x+h) − f(x−h))/2h face à la forward (f(x+h) − f(x))/h :",o:["Identiques","La centrale est O(h²) contre O(h) : pour h=1e-4, ~1e-8 d'erreur de troncature contre ~1e-4","La forward est plus précise","La centrale est O(h³)"],a:1,
+e:"Le terme d'erreur pair s'annule par symétrie. Coût : 2 évaluations au lieu de... 2 aussi (f(x) déjà connu en forward). La centrale est presque toujours le bon choix pour les Greeks par bump."},
+
+{t:"math",d:"piege",q:"Pour une différence finie forward en float64, le h optimal est de l'ordre de :",o:["Le plus petit possible (1e-16)","√eps ≈ 1e-8 — en dessous, l'erreur d'ARRONDI (cancellation de f(x+h)−f(x)) domine l'erreur de troncature","1e-2","h n'a pas d'importance"],a:1,
+e:"Compromis troncature (∝h) vs arrondi (∝eps/h) : optimum à √eps. Pour la centrale : eps^(1/3) ≈ 6e-6. Prendre h=1e-15 'pour être précis' donne du bruit pur. Question numérique d'entretien par excellence."},
+
+{t:"math",d:"moyen",q:"Greeks par bump-and-revalue sur un prix Monte Carlo : le piège spécifique est :",o:["Le biais du schéma","Le BRUIT MC : si les deux valorisations utilisent des tirages indépendants, la différence est dominée par la variance — utiliser les MÊMES nombres aléatoires (common random numbers)","Le choix du bump uniquement","Les Greeks MC sont impossibles"],a:1,
+e:"Var(V̂(S+h) − V̂(S)) explose divisée par h² si les bruits sont indépendants. Figer la graine / réutiliser les z entre les deux runs corrèle les erreurs et les annule dans la différence."},
+
+{t:"math",d:"moyen",q:"Calculer log(Σ exp(zᵢ)) quand les zᵢ valent ~1000 :",o:["Directement","Le truc log-sum-exp : m + log(Σ exp(zᵢ − m)) avec m = max(z) — sinon exp déborde en inf","Passer en float32","Sommer d'abord, exp ensuite"],a:1,
+e:"Identité exacte qui ramène le plus grand exposant à 0. Partout en vraisemblances, filtres particulaires, softmax. scipy.special.logsumexp l'implémente."},
+
+{t:"math",d:"moyen",q:"sigmoid(x) = 1/(1+exp(−x)) pour x = −1000 :",o:["Retourne 0.0 proprement","exp(1000) déborde en inf → warning (le résultat 0.0 sort par chance) ; version stable : brancher selon le signe ou scipy.special.expit","Retourne nan toujours","Aucune issue"],a:1,
+e:"La forme naïve génère des overflow warnings massifs en ML. Forme stable : pour x<0, exp(x)/(1+exp(x)). expit encapsule le branchement."},
+
+{t:"math",d:"moyen",q:"Sharpe annualisé à partir de rendements journaliers (moyenne m, écart-type s, taux sans risque ≈ 0) :",o:["m/s","(m/s) · √252 — la moyenne s'annualise en ×252, l'écart-type en ×√252","(m/s) · 252","m·252 / s"],a:1,
+e:"Numérateur ∝ T, dénominateur ∝ √T → le ratio croît en √T. Hypothèse sous-jacente : rendements iid (l'autocorrélation fausse l'annualisation). À dérouler sans note en entretien."},
+
+{t:"math",d:"moyen",q:"Max drawdown d'une courbe d'équité eq (Series pandas) :",o:["eq.min() / eq.max() - 1","(eq / eq.cummax() - 1).min() — la pire chute depuis le PLUS HAUT COURANT","eq.diff().min()","(eq.max() - eq.min()) / eq.max()"],a:1,
+e:"Le drawdown se mesure contre le running maximum (cummax), pas contre le max global (qui peut être postérieur au creux). La réponse A peut donner un 'drawdown' entre deux points dans le mauvais ordre temporel."},
+
+{t:"math",d:"piege",q:"Rendement total sur 2 périodes à +50% puis −50% :",o:["0%","−25% — les rendements simples se COMPOSENT : 1.5 × 0.5 = 0.75","+25%","−50%"],a:1,
+e:"L'addition (50−50=0) est l'erreur. La composition multiplicative est asymétrique : une perte de x% exige un gain de x/(1−x) pour revenir. C'est le cœur du volatility drag."},
+
+{t:"math",d:"facile",q:"Moyenne géométrique vs arithmétique de rendements :",o:["Toujours égales","Géométrique ≤ arithmétique, avec écart ≈ σ²/2 — c'est le rendement géométrique qui décrit la croissance réellement composée","Arithmétique ≤ géométrique","Sans lien"],a:1,
+e:"g ≈ μ − σ²/2 (volatility drag) : à moyenne arithmétique égale, plus de vol = moins de croissance composée. Explique pourquoi les ETF à levier quotidien sous-performent leur multiple sur longue période."},
+
+{t:"math",d:"facile",q:"Le bêta d'un actif par rapport au marché :",o:["Corr(r, m)","Cov(r, m)/Var(m) — la pente de la régression de r sur m","Var(r)/Var(m)","σ_r/σ_m"],a:1,
+e:"β = ρ · σ_r/σ_m : il combine corrélation ET ratio de vols. Un actif peu corrélé mais très volatil peut avoir le même β qu'un actif très corrélé et calme."},
+
+{t:"math",d:"moyen",q:"Une corrélation glissante sur 20 jours entre deux actifs :",o:["Est une mesure précise","Est très BRUITÉE : l'erreur-type d'une corrélation sur n=20 est énorme (~1/√n) — les 'régimes' apparents sont souvent du bruit d'estimation","Converge vite","N'a pas d'erreur d'estimation"],a:1,
+e:"SE(ρ̂) ≈ (1−ρ²)/√n : sur 20 points, ±0.2 facilement. Avant d'interpréter un 'décrochage de corrélation', comparer à l'incertitude d'estimation. Réflexe statistique apprécié."},
+
+{t:"math",d:"moyen",q:"Fait stylisé : l'autocorrélation des rendements vs celle de leur valeur absolue :",o:["Les deux sont fortes","Rendements ≈ non autocorrélés (efficience faible) ; |rendements| nettement autocorrélés : c'est le volatility clustering","Les deux sont nulles","Les rendements sont les plus autocorrélés"],a:1,
+e:"La direction est imprévisible, l'AMPLITUDE persiste (les jours agités se suivent). Fondement des modèles GARCH et de toute prévision de vol."},
+
+{t:"math",d:"facile",q:"Pour une marche aléatoire, l'écart-type de la position après t pas croît en :",o:["t","√t","log t","t²"],a:1,
+e:"Les variances des incréments indépendants s'ADDITIONNENT : Var ∝ t donc σ ∝ √t. C'est la même racine que dans l'annualisation en √252 et le scaling de la VaR en √horizon."},
+
+{t:"math",d:"piege",q:"Simuler un incrément brownien sur un pas dt :",c:`# z ~ N(0, 1)
+dW = ??? * z`,o:["dt * z","np.sqrt(dt) * z — la VARIANCE de dW est dt, donc l'écart-type est √dt","dt**2 * z","z / dt"],a:1,
+e:"dW ~ N(0, dt) ⇒ dW = √dt·z. Écrire dt·z donne une diffusion quasi inexistante (variance dt²) — LE bug de tout premier Monte Carlo. À vérifier en relisant n'importe quel code de simulation."},
+
+{t:"math",d:"piege",q:"Simulation exacte d'un GBM : S_T = S₀ · exp( ??? ) :",o:["μT + σ√T·z","(μ − σ²/2)T + σ√T·z — sans la correction −σ²/2, E[S_T] est surestimée","(μ + σ²/2)T + σ√T·z","μT + σT·z"],a:1,
+e:"E[exp(σ√T z)] = exp(σ²T/2) (lemme gaussien) : le drift du LOG doit être réduit de σ²/2 pour que E[S_T] = S₀e^{μT}. Oublier ce terme est l'erreur de pricing MC la plus classique. (Et σ√T, pas σT.)"},
+
+{t:"math",d:"moyen",q:"Le schéma d'Euler pour une SDE non-GBM introduit :",o:["Aucune erreur","Un BIAIS de discrétisation qui décroît quand dt diminue — d'où le compromis biais (dt) / variance (N) en MC ; certains modèles (GBM) ont un schéma exact","Seulement de la variance","Une erreur indépendante de dt"],a:1,
+e:"Deux sources d'erreur distinctes en MC : statistique (1/√N) et discrétisation (∝dt pour Euler en convergence faible). Quand une solution exacte existe (GBM, Vasicek), l'utiliser élimine la seconde."},
+
+{t:"math",d:"facile",q:"Facteur d'actualisation en composition continue au taux r sur T années :",o:["1/(1+r)^T","exp(−rT)","1 − rT","exp(rT)"],a:1,
+e:"Composition continue : DF = e^{−rT} ; composition annuelle : (1+r)^{−T}. Les deux conventions coexistent — préciser laquelle avant tout calcul (et savoir convertir : r_cont = ln(1+r_ann))."},
+
+{t:"math",d:"facile",q:"(1 + r/n)^n quand n → ∞ tend vers :",o:["1 + r","e^r — la composition continue est la limite de la composition de plus en plus fréquente","r","∞"],a:1,
+e:"Limite classique qui relie taux discret et continu. Numériquement, pour n grand, calculer via exp(n·log1p(r/n)) — tiens, log1p encore."},
+
+{t:"math",d:"moyen",q:"Une matrice symétrique réelle (ex : covariance) garantit :",o:["Des valeurs propres complexes conjuguées","Des valeurs propres RÉELLES et des vecteurs propres ORTHOGONAUX (théorème spectral) — d'où eigh et la décomposition VΛVᵀ","L'inversibilité","Des valeurs propres positives toujours"],a:1,
+e:"Le théorème spectral fonde la PCA et la diagonalisation des covariances. (Positives en plus si la matrice est PSD — symétrie seule ne suffit pas.)"},
+
+{t:"math",d:"moyen",q:"La PCA sur des rendements d'actifs revient à :",o:["Une régression","Diagonaliser la matrice de covariance : composantes = vecteurs propres, variance expliquée = valeurs propres (triées décroissantes)","Un clustering","Une normalisation"],a:1,
+e:"PC1 sur des actions ≈ le facteur marché. La part expliquée = λᵢ/Σλ. Standardiser avant (corrélation vs covariance) change les résultats — choix à justifier."},
+
+{t:"math",d:"moyen",q:"SVD par rapport à la décomposition en valeurs propres :",o:["Identiques","La SVD existe pour TOUTE matrice (même rectangulaire) : X = UΣVᵀ ; l'eigendécomposition exige une matrice carrée — et PCA(X) ⇔ SVD de X centrée","La SVD exige la symétrie","L'eigendécomposition est plus générale"],a:1,
+e:"Faire la PCA par SVD de X évite de former XᵀX (et son conditionnement au carré — encore lui). Les valeurs singulières au carré = valeurs propres de la covariance (à n−1 près)."},
+
+{t:"math",d:"moyen",q:"Pénalisation L1 (lasso) vs L2 (ridge) en régression :",o:["Effets identiques","L1 pousse des coefficients EXACTEMENT à zéro (sélection de variables, sparsité) ; L2 les rétrécit tous sans annuler","L2 crée la sparsité","L1 est toujours meilleure"],a:1,
+e:"La boule L1 a des coins sur les axes → solutions sparses. En pratique quant : lasso pour sélectionner des features parmi des centaines, ridge pour stabiliser des features corrélées."},
+
+{t:"math",d:"facile",q:"Complexité du produit de deux matrices n×n (algorithme standard) :",o:["O(n²)","O(n³) — n² éléments, chacun coûtant un produit scalaire en O(n)","O(n log n)","O(2ⁿ)"],a:1,
+e:"n=10⁴ → 10¹² flops : quelques minutes même en BLAS optimisé. Réflexe de dimensionnement avant d'écrire A @ B sur de grandes matrices (et factoriser plutôt qu'inverser)."},
+
+{t:"math",d:"moyen",q:"Résoudre un système TRIANGULAIRE (après LU ou Cholesky) coûte :",o:["O(n³)","O(n²) (substitution avant/arrière) — d'où l'intérêt de factoriser UNE fois pour résoudre PLUSIEURS seconds membres","O(n)","O(n³) comme la factorisation"],a:1,
+e:"Factorisation O(n³) puis chaque résolution O(n²) : pour k seconds membres, factoriser puis substituer bat k résolutions complètes. scipy.linalg.cho_solve / lu_solve exploitent ça."},
+
+{t:"math",d:"facile",q:"Coût de Cholesky par rapport à LU pour une matrice SPD :",o:["Identique","Environ MOITIÉ (n³/3 vs 2n³/3 flops) en exploitant la symétrie — et numériquement stable sans pivotage","Le double","Cholesky est O(n²)"],a:1,
+e:"Sur une matrice symétrique définie positive, Cholesky est le choix systématique : moitié du travail, stabilité garantie. Son échec est d'ailleurs le TEST standard de positive-définitude."},
+
+{t:"math",d:"moyen",q:"Erreur de la méthode des trapèzes avec un pas h :",o:["O(h)","O(h²) — diviser le pas par 2 divise l'erreur par ~4 (Simpson : O(h⁴))","O(h³)","Exacte"],a:1,
+e:"Connaitre l'ordre permet l'extrapolation de Richardson et le choix de méthode. np.trapezoid pour des données discrètes ; scipy.integrate.quad (adaptatif) pour une fonction."},
+
+{t:"math",d:"moyen",q:"math.fsum([0.1] * 10) par rapport à sum([0.1] * 10) :",o:["Identiques","fsum compense les erreurs d'arrondi (somme exactement arrondie) : fsum donne 1.0, sum donne 0.9999999999999999","sum est plus précis","fsum est approximatif"],a:1,
+e:"fsum (algorithme de Shewchuk) accumule sans perte. np.sum (pairwise) est entre les deux. Pour des sommes de millions de petits termes en comptabilité de PnL, la différence se voit."},
+
+{t:"math",d:"moyen",q:"L'algorithme de Kahan (compensated summation) :",o:["Trie avant de sommer","Maintient un terme de COMPENSATION qui récupère les bits perdus à chaque addition — erreur quasi indépendante de n","Utilise des entiers","Parallélise la somme"],a:1,
+e:"c = (somme_temporaire − somme) − terme capture l'erreur d'arrondi et la réinjecte. À connaître conceptuellement : c'est LA réponse à 'comment sommer précisément un milliard de floats'."},
+
+{t:"math",d:"moyen",q:"VaR 95% à un jour à partir d'un vecteur de PnL simulés :",o:["pnl.mean() - 1.95 * pnl.std()","np.percentile(pnl, 5) — le quantile à 5% de la distribution (la perte dépassée 5% du temps)","pnl.min()","pnl.std() * 1.65"],a:1,
+e:"La VaR historique/MC est un QUANTILE empirique, sans hypothèse de forme. La formule paramétrique gaussienne (μ − 1.645σ) n'est qu'un cas particulier — la confondre avec la définition est un piège classique."},
+
+{t:"math",d:"moyen",q:"L'Expected Shortfall (CVaR) 95% est :",o:["La VaR 99%","La MOYENNE des pertes AU-DELÀ de la VaR 95% : pnl[pnl <= np.percentile(pnl, 5)].mean()","Le max des pertes","La médiane des pertes"],a:1,
+e:"L'ES décrit la sévérité dans la queue (la VaR n'est qu'un seuil qui ignore ce qui se passe au-delà). Cohérente au sens des mesures de risque (sous-additive), adoptée par FRTB."},
+
+{t:"math",d:"moyen",q:"Φ(x), la CDF normale standard, se calcule sans scipy via :",o:["math.exp(-x**2/2)","0.5 * (1 + math.erf(x / math.sqrt(2)))","math.atan(x)/π + 0.5","1/(1+exp(-1.7x)) exactement"],a:1,
+e:"La relation Φ-erf est exacte et erf est dans la stdlib : suffisant pour coder Black-Scholes de tête en entretien sans dépendance. (L'option D est une approximation logistique, pas l'égalité.)"},
+
+{t:"math",d:"facile",q:"Le t-stat pour tester si la moyenne d'un PnL est non nulle :",o:["mean/std","mean / (std/√n) = (mean/std)·√n — étroitement lié au Sharpe : t ≈ Sharpe_annualisé · √années","mean·n/std","std/mean"],a:1,
+e:"La significativité d'une stratégie croît en √(durée du track record). Un Sharpe de 1 demande ~4 ans pour t≈2. Lien Sharpe/t-stat très apprécié en entretien."},
+
+{t:"math",d:"facile",q:"Probabilité d'au moins un succès en n essais indépendants de probabilité p :",o:["n·p","1 − (1−p)ⁿ — le complémentaire d'aucun succès","pⁿ","1 − pⁿ"],a:1,
+e:"Passer par le complémentaire est LE réflexe des probas d'entretien. (n·p n'est que l'ESPÉRANCE du nombre de succès, et dépasse 1 dès que np > 1.)"},
+
+{t:"math",d:"facile",q:"E[X + Y] = E[X] + E[Y] est vraie :",o:["Seulement si X et Y sont indépendantes","TOUJOURS (linéarité de l'espérance) — l'indépendance n'est requise que pour Var(X+Y) = VarX + VarY ou E[XY] = E[X]E[Y]","Seulement si même loi","Seulement pour des gaussiennes"],a:1,
+e:"La linéarité tient sans aucune hypothèse — c'est l'arme des problèmes de comptage (indicatrices). Confondre les conditions de E et de Var est un piège d'entretien récurrent."},
+
+{t:"math",d:"moyen",q:"Volatilité d'un portefeuille 50/50 de deux actifs de vol σ chacun, corrélation ρ :",o:["σ","σ·√((1+ρ)/2) — Var = ¼σ² + ¼σ² + 2·¼ρσ² ; pour ρ=0 : σ/√2","σ/2","σ·(1+ρ)/2"],a:1,
+e:"Var(w₁X+w₂Y) = w₁²σ² + w₂²σ² + 2w₁w₂ρσ². La diversification vient du terme croisé : ρ=1 → σ (rien), ρ=0 → σ/√2 (~29% de réduction). Calcul à dérouler de tête."},
+
+{t:"math",d:"facile",q:"Variance de la moyenne de n actifs iid de variance σ² (équipondérés) :",o:["σ²","σ²/n — la diversification 'parfaite' réduit le risque en 1/√n en vol","σ²/√n","n·σ²"],a:1,
+e:"Cas limite ρ=0. Avec corrélation moyenne ρ̄ > 0, la variance plancher est ρ̄σ² : la diversification ne tue que le risque idiosyncratique, jamais le systématique."},
+
+{t:"math",d:"facile",q:"Calculer C(50, 5) exactement en Python :",o:["50**5 / 5**5","math.comb(50, 5) — arithmétique entière exacte (2 118 760)","np.math.factorial avec floats","50!/5! en float"],a:1,
+e:"math.comb (3.8+) évite les overflow de factorielles intermédiaires et les arrondis flottants. Pour les probas combinatoires d'entretien, c'est l'outil exact."},
+
+{t:"math",d:"moyen",q:"Annualiser une matrice de covariance journalière (rendements iid) :",o:["× √252","× 252 — les COVARIANCES s'annualisent comme les variances ; seules les vols (écarts-types) prennent le √252","× 252²","Ne s'annualise pas"],a:1,
+e:"Cov est homogène à une variance (additive dans le temps sous iid). Mélanger ×252 et ×√252 entre variances et vols est une erreur de calibration récurrente dans les optimiseurs de portefeuille."},
+
+{t:"math",d:"moyen",q:"Estimer le quantile à 99.9% d'une distribution avec 1000 observations :",o:["Fiable : np.percentile suffit","Très instable : ~1 seule observation au-delà du seuil — l'estimation des quantiles EXTRÊMES exige beaucoup plus de données ou un modèle de queue (EVT/Pareto)","Plus précis que la médiane","Le quantile empirique est sans biais et précis partout"],a:1,
+e:"La variance d'un quantile empirique explose dans les queues (densité faible). Pour la VaR 99.9% réglementaire : théorie des valeurs extrêmes ou ajustement paramétrique de queue, pas le percentile brut."},
+
+{t:"math",d:"piege",q:"En backtest, calculer le z-score d'un signal avec la moyenne et l'écart-type de TOUTE la série :",o:["Correct","Biais de LOOK-AHEAD : la normalisation à la date t utilise des données futures — utiliser des stats expanding ou rolling calées sur le passé","Plus précis donc préférable","Sans effet sur les résultats"],a:1,
+e:"Toute statistique full-sample injectée dans une décision datée contamine le backtest (la moyenne future 'fuit'). expanding().mean()/std() shiftées d'un pas est la version honnête. Le look-ahead se cache partout, pas seulement dans les prix."}
+);
+
+const THEMES={numpy:"NumPy",pandas:"Pandas",python:"Python",math:"Numérique"};
+const DIFFS={facile:"Facile",moyen:"Moyen",piege:"Piège"};
+const PTS={facile:1,moyen:2,piege:3};
+const LETTERS=["A","B","C","D"];
+const CHRONO_N=20, CHRONO_SEC=45;
+
+// ---- état ----
+const S={
+  screen:"home",
+  selThemes:new Set(Object.keys(THEMES)),
+  selDiffs:new Set(Object.keys(DIFFS)),
+  mode:"libre", order:[], cur:0, picked:null,
+  pnl:0, log:[], wrongPool:new Set(), gStats:{}, timeLeft:CHRONO_SEC,
+  marked:new Set()
+};
+try{
+  const raw=localStorage.getItem("qd-marked");
+  if(raw) S.marked=new Set(JSON.parse(raw).filter(function(i){return i>=0&&i<BANK.length;}));
+}catch(e){}
+function saveMarks(){ try{localStorage.setItem("qd-marked",JSON.stringify(Array.from(S.marked)));}catch(e){} }
+
+let timerId=null;
+function stopTimer(){ if(timerId){clearInterval(timerId);timerId=null;} }
+function maybeStartTimer(){
+  stopTimer();
+  if(S.screen==="quiz"&&S.mode==="chrono"&&S.picked===null){
+    timerId=setInterval(function(){
+      S.timeLeft--;
+      if(S.timeLeft<=0){ answer("timeout"); } else { render(); }
+    },1000);
+  }
+}
+
+// ---- helpers ----
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmtPnl(v){return v>0?("+"+v):(""+v);}
+function filtered(){const out=[];for(let i=0;i<BANK.length;i++){if(S.selThemes.has(BANK[i].t)&&S.selDiffs.has(BANK[i].d))out.push(i);}return out;}
+
+// ---- actions (globales pour onclick) ----
+window.toggleTheme=function(k){ if(S.selThemes.has(k)){ if(S.selThemes.size>1)S.selThemes.delete(k);} else S.selThemes.add(k); render(); };
+window.toggleDiff=function(k){ if(S.selDiffs.has(k)){ if(S.selDiffs.size>1)S.selDiffs.delete(k);} else S.selDiffs.add(k); render(); };
+window.startMode=function(m,poolName){
+  let pool = poolName==="wrong"?Array.from(S.wrongPool):poolName==="marked"?Array.from(S.marked):filtered();
+  let o=shuffle(pool);
+  if(m==="chrono")o=o.slice(0,CHRONO_N);
+  if(o.length===0)return;
+  S.mode=m;S.order=o;S.cur=0;S.picked=null;S.pnl=0;S.log=[];S.timeLeft=CHRONO_SEC;S.screen="quiz";
+  render();
+};
+window.goHome=function(){S.screen="home";render();};
+window.goStats=function(){S.screen="stats";render();};
+window.toggleMark=function(qi){ if(S.marked.has(qi))S.marked.delete(qi);else S.marked.add(qi); saveMarks(); render(); };
+window.answer=function(i){
+  if(S.picked!==null)return;
+  const qi=S.order[S.cur], q=BANK[qi];
+  const ok=(i!=="timeout")&&(i===q.a);
+  S.pnl+= ok?PTS[q.d]:-1;
+  S.log.push({qi:qi,ok:ok});
+  if(!S.gStats[q.t])S.gStats[q.t]={ok:0,tot:0};
+  S.gStats[q.t].tot++; if(ok)S.gStats[q.t].ok++;
+  if(ok)S.wrongPool.delete(qi); else S.wrongPool.add(qi);
+  S.picked=i;
+  render();
+};
+window.next=function(){
+  if(S.cur+1>=S.order.length){S.screen="result";}
+  else{S.cur++;S.picked=null;S.timeLeft=CHRONO_SEC;}
+  render();
+};
+window.drillSession=function(){
+  const wrong=[];const seen={};
+  S.log.forEach(function(l){ if(!l.ok&&!seen[l.qi]){seen[l.qi]=1;wrong.push(l.qi);} });
+  if(wrong.length===0)return;
+  S.mode="drill";S.order=shuffle(wrong);S.cur=0;S.picked=null;S.pnl=0;S.log=[];S.timeLeft=CHRONO_SEC;S.screen="quiz";
+  render();
+};
+
+// ---- rendu ----
+function topBar(){
+  const cls=S.pnl>0?"pos":S.pnl<0?"neg":"amb";
+  return '<div class="top"><div class="brand">QUANT<span>·</span>DRILL</div>'+
+    '<div class="pnl"><span class="mut">PnL </span><b class="'+cls+'">'+fmtPnl(S.pnl)+'</b></div></div>';
+}
+function statBars(obj){
+  let h="";
+  for(const t in obj){const s=obj[t];const pct=Math.round(s.ok/s.tot*100);
+    h+='<div class="stat"><div class="head"><span>'+THEMES[t]+'</span>'+
+       '<span class="mono mut">'+s.ok+"/"+s.tot+' · '+pct+'%</span></div>'+
+       '<div class="track"><div class="fill" style="width:'+(s.ok/s.tot*100)+'%"></div></div></div>';
+  }
+  return h;
+}
+function render(){
+  const app=document.getElementById("app");
+  if(S.screen==="home"){
+    stopTimer();
+    const f=filtered();
+    const byTheme={};f.forEach(function(i){byTheme[BANK[i].t]=(byTheme[BANK[i].t]||0)+1;});
+    let chipsT="",chipsD="";
+    for(const k in THEMES){const on=S.selThemes.has(k);
+      chipsT+='<button class="chip'+(on?" on":"")+'" onclick="toggleTheme(\''+k+'\')">'+THEMES[k]+(on&&byTheme[k]?(" · "+byTheme[k]):"")+'</button>';}
+    for(const k in DIFFS){const on=S.selDiffs.has(k);
+      chipsD+='<button class="chip'+(on?" on":"")+'" onclick="toggleDiff(\''+k+'\')">'+DIFFS[k]+'</button>';}
+    app.innerHTML=topBar()+
+      '<div class="h1">Pièges Python pour entretiens quant</div>'+
+      '<div class="sub mono">'+BANK.length+' questions en banque · '+f.length+' dans la sélection</div>'+
+      '<div class="lbl">Thèmes</div><div class="chips">'+chipsT+'</div>'+
+      '<div class="lbl">Difficulté</div><div class="chips">'+chipsD+'</div>'+
+      '<div class="lbl">Mode</div><div class="modes">'+
+      '<button class="mode" onclick="startMode(\'libre\',\'filter\')"><div><h3>Session libre</h3><p>Toutes les questions filtrées, sans limite de temps.</p></div><div class="go">'+f.length+' Q →</div></button>'+
+      '<button class="mode" onclick="startMode(\'chrono\',\'filter\')"><div><h3>Chrono — simulation entretien</h3><p>'+CHRONO_N+' questions, '+CHRONO_SEC+'s chacune. Timeout = erreur.</p></div><div class="go">'+CHRONO_SEC+'s/Q →</div></button>'+
+      '<button class="mode" '+(S.wrongPool.size===0?"disabled":"")+' onclick="startMode(\'drill\',\'wrong\')"><div><h3>Drill des erreurs</h3><p>Rejoue uniquement les questions ratées. Une bonne réponse la retire du pool.</p></div><div class="go">'+S.wrongPool.size+' Q →</div></button>'+
+      '<button class="mode" '+(S.marked.size===0?"disabled":"")+' onclick="startMode(\'libre\',\'marked\')"><div><h3>Questions marquées</h3><p>Rejoue celles que tu as marquées ★ — sauvegardées sur cet appareil, réussies ou non.</p></div><div class="go">'+S.marked.size+' Q →</div></button>'+
+      '<button class="mode" '+(Object.keys(S.gStats).length===0?"disabled":"")+' onclick="goStats()"><div><h3>Stats par thème</h3><p>Taux de réussite cumulé sur la session en cours.</p></div><div class="go">→</div></button>'+
+      '</div>';
+    return;
+  }
+  if(S.screen==="quiz"){
+    const qi=S.order[S.cur], q=BANK[qi], done=S.picked!==null;
+    let opts="";
+    for(let i=0;i<q.o.length;i++){
+      let cls="opt";
+      if(done){ if(i===q.a)cls+=" ok"; else if(i===S.picked)cls+=" ko"; else cls+=" dim"; }
+      opts+='<button class="'+cls+'" '+(done?"disabled":"")+' onclick="answer('+i+')">'+
+        '<span class="key">'+LETTERS[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+    }
+    let expl="";
+    if(done){
+      const head=(S.picked===q.a)?'<b class="v">✓ Correct · +'+PTS[q.d]+'</b>'
+        :'<b class="x">✗ '+(S.picked==="timeout"?"Temps écoulé":"Faux")+' · −1 — réponse : '+LETTERS[q.a]+'</b>';
+      expl='<div class="expl">'+head+'<div class="body">'+esc(q.e)+'</div></div>';
+    }
+    const isM=S.marked.has(qi);
+    app.innerHTML=topBar()+
+      '<div class="bar"><i style="width:'+((S.cur+(done?1:0))/S.order.length*100)+'%"></i></div>'+
+      '<div class="meta"><span>Q '+(S.cur+1)+'/'+S.order.length+' · '+THEMES[q.t]+'</span>'+
+      '<span style="display:flex;gap:10px;align-items:center">'+
+      '<button class="mark'+(isM?" on":"")+'" onclick="toggleMark('+qi+')">'+(isM?"★ Marquée":"☆ Marquer")+'</button>'+
+      '<span class="tag '+q.d+'">'+DIFFS[q.d].toUpperCase()+' +'+PTS[q.d]+'</span>'+
+      (S.mode==="chrono"&&!done?('<span class="timer'+(S.timeLeft<=10?" low":"")+'">'+String(S.timeLeft).padStart(2,"0")+'s</span>'):"")+
+      '</span></div>'+
+      '<div class="qtxt">'+esc(q.q)+'</div>'+
+      (q.c?('<pre class="code">'+esc(q.c)+'</pre>'):"")+
+      '<div class="opts">'+opts+'</div>'+expl+
+      '<div class="row"><button class="btn" onclick="goHome()">Quitter</button>'+
+      '<button class="btn pri" '+(done?"":"disabled")+' onclick="next()">'+(S.cur+1>=S.order.length?"Résultats":"Suivante")+'</button></div>';
+    maybeStartTimer();
+    return;
+  }
+  if(S.screen==="result"){
+    stopTimer();
+    const nOk=S.log.filter(function(l){return l.ok;}).length;
+    const per={};S.log.forEach(function(l){const t=BANK[l.qi].t;if(!per[t])per[t]={ok:0,tot:0};per[t].tot++;if(l.ok)per[t].ok++;});
+    const wrongN=(function(){const s={};let n=0;S.log.forEach(function(l){if(!l.ok&&!s[l.qi]){s[l.qi]=1;n++;}});return n;})();
+    const cls=S.pnl>0?"pos":S.pnl<0?"neg":"amb";
+    app.innerHTML=topBar()+
+      '<div class="lbl">Session terminée</div>'+
+      '<div class="big '+cls+'">'+fmtPnl(S.pnl)+'</div>'+
+      '<div class="sub mono">'+nOk+'/'+S.log.length+' correctes · '+Math.round(nOk/Math.max(S.log.length,1)*100)+'%</div>'+
+      statBars(per)+
+      '<div class="row"><button class="btn" onclick="goHome()">Accueil</button>'+
+      '<button class="btn pri" '+(wrongN===0?"disabled":"")+' onclick="drillSession()">Drill des erreurs ('+wrongN+')</button></div>';
+    return;
+  }
+  // stats
+  stopTimer();
+  app.innerHTML=topBar()+
+    '<div class="lbl">Stats cumulées (session)</div>'+statBars(S.gStats)+
+    '<div class="sub mono" style="margin-top:12px">'+S.wrongPool.size+' question(s) dans le pool d\'erreurs · '+S.marked.size+' marquée(s)</div>'+
+    '<div class="row"><button class="btn" onclick="goHome()">Accueil</button>'+
+    '<button class="btn pri" '+(S.wrongPool.size===0?"disabled":"")+' onclick="startMode(\'drill\',\'wrong\')">Drill des erreurs</button></div>';
+}
+render();
+</script>
+</body>
+</html>
